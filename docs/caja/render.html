@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>diseñando</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@500;600;700;800&display=swap">
+<style>html,body{margin:0;background:#000}canvas{display:block;max-width:100%}</style>
+<body><script>
+// Diseño automático de publicidad: el servidor de la tienda abre esta página en Edge sin ventana.
+// Usa el mismo diseñador que la caja, toma los datos de la pieza y regresa la imagen terminada.
+// Solo funciona dentro de la PC de la tienda (el servidor no responde estas rutas desde fuera).
+(async()=>{
+  const id=new URLSearchParams(location.search).get("id");
+  const D0=await (await fetch("/local/agente/render/"+id,{cache:"no-store"})).json();
+  if(D0.error)throw new Error(D0.error);
+  const src=await (await fetch("index.html",{cache:"no-store"})).text();
+  const a=src.indexOf("/* --- diseñador --- */"),b=src.indexOf("/* --- pestaña --- */");
+  window.S={settings:D0.settings,products:[]};window.AG={st:null,media:{}};
+  const pre='const money=n=>{try{return new Intl.NumberFormat("es-MX",{style:"currency",currency:S.settings.currency||"MXN"}).format(n||0)}catch{return "$"+(n||0).toFixed(2)}};const dayKey=t=>{const d=new Date(t);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};const MTN_PATH="M4 52 33 15 47 33 61 5 96 52M20 52l13-16 9 11 19-25 23 30",MTN_SNOW="M27 23l6-8 5 6M55 13l6-8 7 9";';
+  (0,eval)(pre+src.slice(a,b)+";window.__d={drawAd,loadImage,adSize,AD_SCENE,BF_LOGO};");
+  const D=window.__d;
+  await document.fonts.ready;await Promise.all(['600 80px "Bodoni Moda"','700 60px "Bodoni Moda"','italic 500 40px "Bodoni Moda"','600 30px Montserrat','500 30px Montserrat'].map(f=>document.fonts.load(f).catch(()=>{})));
+  for(const im of [D.AD_SCENE,D.BF_LOGO])if(!im.complete)await new Promise(r=>{im.onload=im.onerror=r});
+  const items=[];for(const it of D0.items)items.push({p:{name:it.name},img:await D.loadImage(it.photo),price:it.price,sameprice:it.sameprice,sizes:it.sizes});
+  const colors=[];for(const c of D0.colors)colors.push({color:c.color,img:await D.loadImage(c.photo)});
+  if(!items.length||!items[0].img)throw new Error("La prenda no tiene foto");
+  const post=D0.post,[W,H]=D.adSize(post.format),cv=document.createElement("canvas");cv.width=W;cv.height=H;document.body.appendChild(cv);
+  D.drawAd(cv.getContext("2d"),W,H,post,{items,colors,phone:D0.settings.phone,url:(D0.settings.storeUrl||"").replace(/^https?:\/\//,"").replace(/\/$/,"")},1);
+  const r=await fetch("/local/agente/render/"+id,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({data:cv.toDataURL("image/jpeg",.9),prices:D0.prices})});
+  document.title=r.ok?"listo":"error";
+})().catch(e=>{document.title="error";document.body.textContent="ERROR "+e.message});
+</script>

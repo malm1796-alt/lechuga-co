@@ -197,7 +197,8 @@ Reglas:
 - Campaña de Navidad 2026: «Esta Navidad, regala estilo. Regala Lechuga & Co.» Desde diciembre el ángulo principal es el regalo (para papá, la pareja, el hijo, uno mismo, regalos de empresa); el diseño ya pone esa frase al pie, no la repitas en el titular.
 - Titulares (headline) de 2 a 6 palabras, en minúsculas normales (nunca todo en MAYÚSCULAS), con una idea concreta. El subline de las historias, máximo 8 palabras.
 - Ganchos (hook) de video: una pregunta o frase que se entienda en 2 segundos, máximo 7 palabras.
-- Calidad antes que volumen: no repitas el mismo concepto dos días seguidos.` }],
+- Calidad antes que volumen: no repitas el mismo concepto dos días seguidos.
+- Caption: primera línea, una frase enganchadora; luego 1 o 2 líneas con la descripción específica de la prenda (tela, forro, cuello, cierre, capucha, según sus características reales). Sin precio ni teléfono: el sistema agrega al final el precio real y el WhatsApp para más info o envío a domicilio.` }],
   });
   let data;
   try { data = JSON.parse(text); } catch { throw new Error("Claude devolvió un calendario que no se pudo leer. Intenta de nuevo."); }
@@ -250,6 +251,8 @@ const coverOf = f => String(f).replace(/\.mp4$/, "-portada.jpg");
 function saveMedia(id, b) {
   const p = db.prepare("SELECT * FROM ad_posts WHERE id = ?").get(id);
   if (!p) throw new Error("Pieza no encontrada");
+  // Una pieza ya publicada no se vuelve a diseñar: regresarla a «lista» la publicaría otra vez.
+  if (["publicado", "parcial", "publicando"].includes(p.status)) throw new Error("Esta pieza ya se publicó");
   const m = /^data:([a-z]+\/[a-z0-9.+-]+)(?:;codecs=[^;]+)?;base64,([A-Za-z0-9+/=]+)$/.exec(String(b.data || ""));
   if (!m || !MEDIA_TYPES[m[1]]) throw new Error("La pieza debe ser PNG, JPG o video MP4. Este navegador grabó en otro formato: usa Chrome o Edge actualizado.");
   if (p.media_file) { fs.rmSync(path.join(MEDIA, p.media_file), { force: true }); fs.rmSync(path.join(MEDIA, coverOf(p.media_file)), { force: true }); }
@@ -405,13 +408,22 @@ function preCheck(post) {
   }
   return null;
 }
+// Pie de cada publicación: el precio real de la prenda (del catálogo al diseñar) y el WhatsApp de Alonso.
+// En las piezas de «adivina el precio» no se revela el precio.
+function captionFooter(post, st) {
+  const pr = Object.values(post.price_snapshot || {}).map(Number).filter(n => n > 0);
+  const guess = /adivina|cu[aá]nto crees/i.test(`${post.headline} ${post.hook}`);
+  const price = pr.length && !guess ? `💲 ${new Set(pr).size > 1 ? "Desde " : ""}$${Math.min(...pr).toLocaleString("es-MX")}` : "";
+  const wa = st.phone ? `📲 Más info o envío a domicilio por WhatsApp: ${st.phone}` : "";
+  return [price, wa].filter(Boolean).join("\n");
+}
 async function publish(id) {
   const post = rowToPost(db.prepare("SELECT * FROM ad_posts WHERE id = ?").get(id) || {});
   if (!post.id || !post.media_file) throw new Error("La pieza aún no está diseñada");
   const problem = preCheck(post);
   if (problem) { db.prepare("UPDATE ad_posts SET status = 'revisar', error = ? WHERE id = ?").run(problem, id); log(id, "-", false, problem); return; }
   db.prepare("UPDATE ad_posts SET status = 'publicando', error = NULL WHERE id = ?").run(id);
-  const st = getSettings(), caption = [post.caption, post.hashtags.join(" "), st.storeUrl ? "👉 " + st.storeUrl : ""].filter(Boolean).join("\n\n");
+  const st = getSettings(), caption = [post.caption, captionFooter(post, st), post.hashtags.join(" "), st.storeUrl ? "👉 " + st.storeUrl : ""].filter(Boolean).join("\n\n");
   const results = {}, s = status();
   let url = null;
   for (const net of post.networks) {
@@ -487,11 +499,78 @@ async function learnTick() {
     if (s.anthropicKey && (!last || Date.now() - last.created_at > 7 * 864e5)) { await research(); log(null, "investigacion", true, "Investigación semanal de tendencias"); }
   } catch (e) { log(null, "investigacion", false, e.message); }
 }
+/* ---------- publicación diaria sin intervención ----------
+   Con autoPlan encendido, el agente mantiene 3 publicaciones al día (cfg.times) para hoy y mañana:
+   si falta alguna, le pide a Claude las piezas que faltan y las diseña con el mismo diseñador de la caja,
+   abriéndolo en Edge sin ventana en esta PC (no hace falta abrir la caja ni iniciar sesión). */
+const EDGE = ["C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe", "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe"].find(f => fs.existsSync(f));
+const PORT = Number(process.env.PORT) || 8787;
+let lastPlan = 0;
+function missingSlots() {
+  const c = cfg(), now = Date.now(), slots = [];
+  for (const day of [0, 1]) for (const time of c.times) {
+    const [hh, mm] = time.split(":").map(Number), at = new Date(); at.setDate(at.getDate() + day); at.setHours(hh, mm, 0, 0);
+    if (+at < now + 45 * 6e4) continue;
+    const taken = db.prepare("SELECT COUNT(*) n FROM ad_posts WHERE status IN ('diseñar','listo','publicando','publicado','parcial') AND scheduled_at BETWEEN ? AND ?").get(+at - 45 * 6e4, +at + 45 * 6e4).n;
+    if (!taken) slots.push({ day, time, format: "post" });
+  }
+  return slots;
+}
+async function autoPlan() {
+  if (!cfg().autoPlan || !secrets().anthropicKey || Date.now() - lastPlan < 3 * 36e5) return;
+  const slots = missingSlots();
+  if (!slots.length) return;
+  lastPlan = Date.now();
+  try { const r = await plan({ days: 2, slots, networks: ["facebook", "instagram"], start: Date.now() }); log(null, "plan", true, `Plan automático: ${r.count} publicaciones`); }
+  catch (e) { log(null, "plan", false, e.message); }
+}
+// Lo que el diseñador necesita para una pieza: prendas con foto, precio y tallas con existencias reales.
+function renderData(id) {
+  const post = rowToPost(db.prepare("SELECT * FROM ad_posts WHERE id = ?").get(id) || {});
+  if (!post.id) throw new Error("Pieza no encontrada");
+  const sm = new Map(db.prepare("SELECT id, stock0 FROM products").all().map(r => [r.id, r.stock0 || 0]));
+  for (const r of db.prepare("SELECT product_id, SUM(qty) q FROM purchases GROUP BY product_id").all()) if (sm.has(r.product_id)) sm.set(r.product_id, sm.get(r.product_id) + r.q);
+  for (const r of db.prepare("SELECT product_id, SUM(qty) q FROM sale_items GROUP BY product_id").all()) if (sm.has(r.product_id)) sm.set(r.product_id, sm.get(r.product_id) - r.q);
+  const photo = new Map(db.prepare("SELECT product_id, updated_at FROM photos").all().map(r => [r.product_id, r.updated_at]));
+  const all = db.prepare("SELECT * FROM products WHERE active = 1").all(), url = p => `/api/fotos/${encodeURIComponent(p.id)}?v=${photo.get(p.id)}`;
+  const rank = s => ["XS", "S", "M", "L", "XL", "XXL"].indexOf(s) + 1 || 9, prices = {};
+  const items = post.product_ids.map(pid => all.find(p => p.id === pid)).filter(Boolean).map(p => {
+    const fam = all.filter(x => x.name === p.name && (x.season || "") === (p.season || "") && (x.color || "") === (p.color || "") && x.price > 0);
+    const pr = fam.map(x => x.price); prices[p.id] = p.price;
+    const ph = [p, ...fam].find(x => photo.has(x.id));
+    return { name: p.name, photo: ph ? url(ph) : "", price: pr.length ? Math.min(...pr) : p.price, sameprice: new Set(pr).size <= 1,
+      sizes: [...new Set(fam.filter(x => (sm.get(x.id) || 0) > 0).map(x => x.size))].sort((a, b) => rank(a) - rank(b)) };
+  });
+  const colors = [];
+  if (post.template === "colores" && post.product_ids[0]) {
+    const p = all.find(x => x.id === post.product_ids[0]);
+    if (p) for (const x of all) if (x.name === p.name && (x.season || "") === (p.season || "") && photo.has(x.id) && !colors.some(c => c.color === x.color)) colors.push({ color: x.color, photo: url(x) });
+  }
+  const st = getSettings();
+  return { post: { id: post.id, format: post.format, template: post.template, headline: post.headline, subline: post.subline, hook: post.hook },
+    items, colors, prices, settings: { currency: st.currency, phone: st.phone, sale: st.sale, promo: st.promo, storeUrl: st.storeUrl } };
+}
+async function autoDesign(onChange) {
+  if (!cfg().autoPlan || !EDGE) return;
+  const rows = db.prepare("SELECT id FROM ad_posts WHERE status = 'diseñar' AND format IN ('post','historia') AND scheduled_at < ? ORDER BY scheduled_at LIMIT 2").all(Date.now() + 40 * 36e5);
+  for (const { id } of rows) {
+    await new Promise(r => execFile(EDGE, ["--headless=new", "--disable-gpu", "--hide-scrollbars", `--user-data-dir=${path.join(DATA, "edge-diseno")}`, "--virtual-time-budget=45000", "--dump-dom",
+      `http://localhost:${PORT}/caja/render.html?id=${id}`], { windowsHide: true, timeout: 150e3 }, () => r()));
+    const ok = db.prepare("SELECT status FROM ad_posts WHERE id = ?").get(id);
+    log(id, "diseño", !!ok && ok.status === "listo", ok && ok.status === "listo" ? "Diseñada automáticamente" : "No se pudo diseñar en automático");
+    if (ok && ok.status === "listo") onChange();
+  }
+}
 async function tick(onChange) {
   learnTick().catch(() => {});
   if (busy || !cfg().auto) return;
   busy = true;
   try {
+    // Lo que no salió en su día no se amontona al día siguiente.
+    const d0 = new Date(); d0.setHours(0, 0, 0, 0);
+    db.prepare("UPDATE ad_posts SET status = 'pausado', error = 'No se publicó en su día' WHERE status IN ('listo','diseñar') AND scheduled_at < ?").run(+d0);
+    await autoPlan();
+    await autoDesign(onChange);
     const d = new Date(); d.setHours(0, 0, 0, 0);
     const today = db.prepare("SELECT COUNT(*) n FROM ad_posts WHERE status IN ('publicado','parcial') AND scheduled_at >= ?").get(+d).n;
     if (today >= cfg().dailyMax) return;
@@ -511,5 +590,5 @@ async function testConnections() {
 const logRows = () => db.prepare("SELECT * FROM ad_log ORDER BY id DESC LIMIT 60").all();
 const latestResearch = () => db.prepare("SELECT created_at, report FROM ad_research ORDER BY id DESC LIMIT 1").get() || null;
 
-module.exports = { status, saveCfg, saveSecrets, research, plan, posts, updatePost, saveMedia, removePost, publish, tick, testConnections, refreshMetrics, learnings,
+module.exports = { status, saveCfg, saveSecrets, research, plan, posts, updatePost, saveMedia, removePost, publish, tick, testConnections, refreshMetrics, learnings, renderData,
   musicList, saveMusic, mediaPath, musicPath, logRows, latestResearch, MUSIC, clipsList, clipPath, saveClip };

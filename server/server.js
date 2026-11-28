@@ -356,6 +356,14 @@ async function route(req, res) {
     const fn = BI[p.slice(4)];
     return fn ? send(res, 200, fn()) : fail(res, 404, "Tabla no encontrada. Usa: " + Object.keys(BI).join(", "));
   }
+  // Diseño automático de publicidad: el diseñador de la caja corre en Edge sin ventana en esta PC,
+  // pide aquí los datos de la pieza y regresa la imagen terminada. Solo responde desde esta PC.
+  const rnd = /^\/local\/agente\/render\/([a-f0-9]+)$/.exec(p);
+  if (rnd) {
+    if (!isLocal(req)) return fail(res, 403, "Solo desde esta PC");
+    if (m === "GET") return send(res, 200, agente.renderData(rnd[1]));
+    if (m === "POST") { const b = await readBody(req); agente.saveMedia(rnd[1], { data: b.data, prices: b.prices }); bump(); return send(res, 200, { ok: true }); }
+  }
   if (!p.startsWith("/api/")) return serveStatic(req, res, p === "/" ? "/index.html" : p);
 
   const noUsers = () => !db.prepare("SELECT COUNT(*) n FROM users").get().n;
