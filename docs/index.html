@@ -142,6 +142,8 @@ html{background:var(--color-ground)}
 img[data-cut]{opacity:0;transition:opacity var(--dur) var(--ease)}
 img[data-cut].ok{opacity:1}
 .cat-ph img{width:100%;height:100%;object-fit:contain}
+.cat-ph img.lk{inset:0;width:100%!important;height:100%!important;object-fit:cover;object-position:50% 22%}
+.cat-ph:has(.lk)::after{display:none}
 .cat:hover .cat-ph img.ok{opacity:.9}
 .cat-t{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3)}
 .cat-t b{font-weight:500;font-size:var(--t-lg)}
@@ -386,7 +388,8 @@ function render(){
     ${looks.length?`<section class="wrap sect" id="looks"><div class="sect-top"><h2 class="sect-h">Así se ven puestas</h2><span class="look-tip">Toca una para ver tallas y colores</span></div><div class="looks">${looks.map(l=>`<button class="look" data-act="open" data-k="${l.m.key}" data-c="${esc(l.color||"")}"><img src="lookbook/${l.f}.webp" alt="${esc(l.m.name)}" loading="lazy" width="640" height="${l.h}"></button>`).join("")}</div></section>`:""}
     ${cats.length?`<section class="wrap sect"><div class="sect-top"><h2 class="sect-h">Compra por categoría</h2></div><div class="cats">${cats.slice(0,4).map(c=>{
       const m=all.find(x=>x.category===c&&x.photo),src=m?m.photo:CAT_IMG[norm(c)];
-      return `<a class="cat" href="#coleccion" data-act="cat" data-k="${esc(c)}"><span class="cat-ph">${src?`<img data-cut src="${esc(src)}" alt="" loading="lazy">`:MTN}</span><span class="cat-t"><b>${esc(c)}</b><span>${esc(CAT_SUB[norm(c)]||"Ver colección")}</span></span></a>`}).join("")}</div></section>`:""}
+      const cf=all.filter(x=>x.category===c).flatMap(x=>x.colors.map(k=>CATF[x.name+"|"+k.color])).find(Boolean);
+      return `<a class="cat" href="#coleccion" data-act="cat" data-k="${esc(c)}"><span class="cat-ph">${cf?catPic(cf,""):src?`<img data-cut src="${esc(src)}" alt="" loading="lazy">`:MTN}</span><span class="cat-t"><b>${esc(c)}</b><span>${esc(CAT_SUB[norm(c)]||"Ver colección")}</span></span></a>`}).join("")}</div></section>`:""}
     <section class="claro" id="coleccion"><svg class="luces" aria-hidden="true" preserveAspectRatio="none"><defs><pattern id="serie" width="96" height="56" patternUnits="userSpaceOnUse"><path class="cable" d="M0 6Q24 30 48 6T96 6"/><g><rect x="10" y="12" width="3" height="5" class="cable"/><ellipse class="r" cx="11.5" cy="24" rx="5" ry="8"/></g><g><rect x="46.5" y="6" width="3" height="5" class="cable"/><ellipse class="o" cx="48" cy="18" rx="5" ry="8"/></g><g><rect x="82" y="12" width="3" height="5" class="cable"/><ellipse class="v" cx="83.5" cy="24" rx="5" ry="8"/></g></pattern></defs><rect width="100%" height="56" fill="url(#serie)"/></svg><div class="wrap"><div class="sect-top"><div><h2 class="sect-h">${esc(U.cat||"Colección "+featured)}</h2><p class="navidad">Regala abrigo esta Navidad.</p></div>
       ${seasons.length>1||U.cat?`<div class="filters">${seasons.length>1?`<button class="chip" data-act="season" data-k="" aria-pressed="${!U.season}">Todas</button>${seasons.map(s=>`<button class="chip" data-act="season" data-k="${esc(s)}" aria-pressed="${U.season===s}">${esc(s)}</button>`).join("")}`:""}${U.cat?`<button class="chip" data-act="cat" data-k="">Quitar filtro: ${esc(U.cat)}</button>`:""}</div>`:""}</div>
       ${list.length?`<div class="grid">${list.map(m=>`<button class="card" id="p-${esc(m.colors[0].sizes[0].id)}" data-act="open" data-k="${m.key}"><div class="ph">${(f=>f?catPic(f,m.name):pic(m))(m.colors.map(c=>CATF[m.name+"|"+c.color]).find(Boolean))}</div>${m.stock<=0?'<span class="flag">Pregunta disponibilidad</span>':m.stock<=2?'<span class="flag">Últimas piezas</span>':""}
