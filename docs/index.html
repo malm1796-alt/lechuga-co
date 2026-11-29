@@ -292,7 +292,7 @@ const icon=(k,w=24)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" aria-h
 // Fotos de categoría del kit de marca, para las categorías que aún no tienen foto propia.
 const CAT_IMG={"sudaderas":"marca/cat-sudaderas.webp","sueteres":"marca/cat-sueteres.webp","sobrecamisas":"marca/cat-sobrecamisas.webp","camisas de franela":"marca/cat-sobrecamisas.webp"};
 const CAT_SUB={"chamarras":"Protección y estilo","sudaderas":"Estilo casual","camisas de franela":"Versatilidad diaria","sobrecamisas":"Versatilidad diaria","chalecos":"Ligeros y prácticos","chamarras de piel":"Piel de borrego de León","sueteres":"Comodidad y calidez"};
-const COLORS={negro:"#111",blanco:"#fff","azul marino":"#1d2a4d",azul:"#2d5aa0",gris:"#8a8f96","gris oxford":"#5c6168","gris oscuro":"#4a4e54","gris claro":"#c9ccd0",olivo:"#4d5a32",khaki:"#c8b08a",vino:"#6d1f2b",cafe:"#6b4a33",camel:"#b98a56",taupe:"#9a8b7a",carbon:"#3a3d42",rojo:"#b8322b"};
+const COLORS={negro:"#111",blanco:"#fff","azul marino":"#1d2a4d",azul:"#2d5aa0",gris:"#8a8f96","gris oxford":"#5c6168","gris oscuro":"#4a4e54","gris claro":"#c9ccd0",olivo:"#4d5a32",khaki:"#c8b08a",vino:"#6d1f2b",cafe:"#6b4a33",camel:"#b98a56",taupe:"#9a8b7a",carbon:"#3a3d42",rojo:"#b8322b","cuadros gris":"#6f7377","cuadros cafe":"#7a5a3e","cuadros azul":"#3b5578","cuadros azul marino":"#1d2a4d","cuadros negro y blanco":"#555"};
 const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").trim();
 let C={settings:{name:"Lechuga & Co.",tagline:"",phone:"",currency:"MXN",city:"",promo:null},items:[]};
 const U={cat:"",season:"",q:"",qs:{},open:null,size:null,bag:[],showBag:false,reg:false,priv:false,regMsg:null,firstBuy:false};
@@ -344,14 +344,18 @@ const LOOKS=[
   {f:"impermeable-negro",name:"Chamarra Impermeable",color:"Negro",h:800},
   {f:"tipo-camisa-cafe",name:"Chamarra Tipo Camisa",color:"Café",h:800},
   {f:"tipo-camisa-negro",name:"Chamarra Tipo Camisa",color:"Negro",h:800},
-  {f:"franela-ligera-tipo-camisa-negro",name:"Chamarra de Franela Ligera Tipo Camisa",h:800}];
+  {f:"franela-ligera-tipo-camisa-negro",name:"Chamarra de Franela Ligera Tipo Camisa",h:800},
+  {f:"parka-capucha-negro",name:"Chamarra Parka con Capucha",h:700,pos:1},
+  {f:"sudadera-original-deluxe-negro",name:"Sudadera Original Deluxe",h:700,pos:1},
+  {f:"cascada-retro-gris",name:"Chamarra Cascada Retro",h:700,pos:1}];
 // Fotos de catálogo con modelo y sin textos (lookbook/catalogo/), por prenda y color.
 const CATF={"Chamarra Acolchada|Negro":"acolchada-negro","Chamarra Bomber|Café":"bomber-cafe","Chamarra Bomber|Negro":"bomber-negro",
   "Chamarra Impermeable|Negro":"impermeable-negro","Chamarra Tipo Camisa|Café":"tipo-camisa-cafe","Chamarra Tipo Camisa|Negro":"tipo-camisa-negro",
   "Chamarra de Franela Ligera Tipo Camisa|Negro":"franela-ligera-tipo-camisa-negro",
   "Camisa de Franela Ligera|Cuadros negro y blanco":"camisa-franela-ligera","Chamarra de Franela con Borrega|Cuadros café":"franela-con-borrega-cafe",
   "Chamarra de Pana con Forro Borrega|Café":"pana-borrega-cafe","Chamarra de Pana con Forro Borrega|Negro":"pana-borrega-negro",
-  "Chamarra de Neopreno|Negro":"neopreno-negro","Chamarra Impermeable|Verde olivo":"impermeable-verde-olivo-gorro"};
+  "Chamarra de Neopreno|Negro":"neopreno-negro","Chamarra Impermeable|Verde olivo":"impermeable-verde-olivo-gorro",
+  "Chamarra Parka con Capucha|Negro":"parka-capucha-negro","Sudadera Original Deluxe|Negro":"sudadera-original-deluxe-negro","Chamarra Cascada Retro|Cuadros gris":"cascada-retro-gris"};
 const catPic=(f,alt)=>`<img class="lk" src="lookbook/catalogo/${f}.webp" alt="${esc(alt)}" loading="lazy" width="720" height="900">`;
 // Foto con modelo de una prenda (primero la de su color; si no hay, la general de la prenda).
 const lookOf=(name,color)=>LOOKS.find(l=>l.name===name&&l.color===color)||LOOKS.find(l=>l.name===name&&!l.color)||(color===undefined?LOOKS.find(l=>l.name===name):null);
@@ -464,8 +468,8 @@ function sheetHTML(all){
   const ask=wa(`Hola ${C.settings.name} 👋 Me interesa: ${m.name}${col.color?" ("+col.color+")":""}${tallas}. ¿Está disponible?`);
   return `<div class="shade" data-act="close"></div><aside class="sheet" role="dialog" aria-modal="true" aria-label="${esc(m.name)}"><button class="x" data-act="close">Cerrar</button>
     ${(()=>{const prod=`<div class="ph">${pic({photo:col.photo||m.photo,name:m.name,color:col.color})}</div>`,cf=CATF[m.name+"|"+col.color],L=lookOf(m.name,col.color);
-      const sl=[cf&&`<div class="ph look-ph">${catPic(cf,m.name+" puesta")}</div>`,L&&`<div class="ph look-ph">${lookPic(L,m.name+" puesta")}</div>`,prod].filter(Boolean);
-      return sl.length>1?`<div class="gal" aria-label="Fotos">${sl.join("")}</div><button class="link gal-tip" data-act="gal">Ver otra foto (${sl.length})</button>`:prod})()}
+      const sl=[cf&&`<div class="ph look-ph">${catPic(cf,m.name+" puesta")}</div>`,L&&`<div class="ph look-ph">${lookPic(L,m.name+" puesta")}</div>`,!cf&&!(L&&L.pos)&&prod].filter(Boolean);
+      return sl.length>1?`<div class="gal" aria-label="Fotos">${sl.join("")}</div><button class="link gal-tip" data-act="gal">Ver otra foto (${sl.length})</button>`:sl[0]||prod})()}
     <div class="stack"><div class="k">${esc(m.season||"")}</div><h2>${esc(m.name)}</h2><div class="price">${money(it?it.price:m.price)}</div></div>
     ${m.colors.length>1||col.color?`<div class="stack"><div class="k">Color: ${esc(col.color||"")}</div><div class="sizes">${m.colors.map(c=>`<button class="size" data-act="color" data-k="${esc(c.color)}" aria-pressed="${c===col}" ><i style="background:${COLORS[norm(c.color)]||"var(--color-ink-3)"}"></i>${esc(c.color)}</button>`).join("")}</div></div>`:""}
     ${col.stock>0?`<div class="stack"><div class="k">¿Cuántas de cada talla?</div><div class="qgrid">${col.sizes.map(s=>{const q=U.qs[s.id]||0,max=s.stock>=3?20:s.stock;

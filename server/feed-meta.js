@@ -1,6 +1,6 @@
 // Archivo de productos para el catálogo de Meta (WhatsApp, Facebook, Instagram): docs/catalogo-meta.csv.
 // Sale de docs/catalogo.json (solo datos públicos): un producto por prenda y color, con sus tallas y su mejor foto.
-// Meta lo descarga solo una vez al día desde GitHub Pages, así el catálogo de WhatsApp queda igual que la tienda.
+// Meta lo descarga solo cada hora desde GitHub Pages, así el catálogo de WhatsApp queda igual que la tienda.
 // También se puede correr a mano: node server\feed-meta.js
 const fs = require("node:fs");
 const path = require("node:path");
@@ -25,10 +25,12 @@ function writeMetaFeed() {
   for (const g of groups.values()) {
     if (!g.photo) continue; // Meta exige foto
     const own = fs.existsSync(path.join(DOCS, "catalogo-meta", g.id + ".jpg"));
+    // Si la foto de la caja es la misma que la de catálogo, no se repite como foto adicional.
+    const same = own && fs.readFileSync(path.join(DOCS, "catalogo-meta", g.id + ".jpg")).equals(fs.readFileSync(path.join(DOCS, g.photo)));
     const img = own ? SITE + "catalogo-meta/" + g.id + ".jpg" : SITE + g.photo;
     const title = `${g.name}${g.color ? " " + g.color : ""}`.slice(0, 150);
     const desc = `${g.desc || g.name}. Tallas: ${g.sizes.join(", ")}. Pregunta disponibilidad por WhatsApp. Estamos en El Pasito, pasillo 2A, Chihuahua.`;
-    rows.push([g.id, title, desc, "in stock", "new", `${Number(g.price).toFixed(2)} MXN`, `${SITE}#p-${g.first}`, img, own ? SITE + g.photo : "",
+    rows.push([g.id, title, desc, "in stock", "new", `${Number(g.price).toFixed(2)} MXN`, `${SITE}#p-${g.first}`, img, own && !same ? SITE + g.photo : "",
       cat.settings?.name || "Lechuga & Co.", g.color, g.name, "Apparel & Accessories > Clothing > Outerwear"].map(csv).join(","));
   }
   fs.writeFileSync(path.join(DOCS, "catalogo-meta.csv"), rows.join("\n") + "\n");
