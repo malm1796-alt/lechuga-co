@@ -342,7 +342,10 @@ const LOOKS=[
 // Fotos de catálogo con modelo y sin textos (lookbook/catalogo/), por prenda y color.
 const CATF={"Chamarra Acolchada|Negro":"acolchada-negro","Chamarra Bomber|Café":"bomber-cafe","Chamarra Bomber|Negro":"bomber-negro",
   "Chamarra Impermeable|Negro":"impermeable-negro","Chamarra Tipo Camisa|Café":"tipo-camisa-cafe","Chamarra Tipo Camisa|Negro":"tipo-camisa-negro",
-  "Chamarra de Franela Ligera Tipo Camisa|Negro":"franela-ligera-tipo-camisa-negro"};
+  "Chamarra de Franela Ligera Tipo Camisa|Negro":"franela-ligera-tipo-camisa-negro",
+  "Camisa de Franela Ligera|Cuadros negro y blanco":"camisa-franela-ligera","Chamarra de Franela con Borrega|Cuadros café":"franela-con-borrega-cafe",
+  "Chamarra de Pana con Forro Borrega|Café":"pana-borrega-cafe","Chamarra de Pana con Forro Borrega|Negro":"pana-borrega-negro",
+  "Chamarra de Neopreno|Negro":"neopreno-negro","Chamarra Impermeable|Verde olivo":"impermeable-verde-olivo"};
 const catPic=(f,alt)=>`<img class="lk" src="lookbook/catalogo/${f}.webp" alt="${esc(alt)}" loading="lazy" width="720" height="900">`;
 // Foto con modelo de una prenda (primero la de su color; si no hay, la general de la prenda).
 const lookOf=(name,color)=>LOOKS.find(l=>l.name===name&&l.color===color)||LOOKS.find(l=>l.name===name&&!l.color)||(color===undefined?LOOKS.find(l=>l.name===name):null);
