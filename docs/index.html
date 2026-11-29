@@ -444,7 +444,7 @@ function sheetHTML(all){
   const tallas=picks.length?", "+picks.map(s=>`${U.qs[s.id]} talla ${s.size}`).join(", "):sel?", talla "+sel.size:"";
   const ask=wa(`Hola ${C.settings.name} 👋 Me interesa: ${m.name}${col.color?" ("+col.color+")":""}${tallas}. ¿Está disponible?`);
   return `<div class="shade" data-act="close"></div><aside class="sheet" role="dialog" aria-modal="true" aria-label="${esc(m.name)}"><button class="x" data-act="close">Cerrar</button>
-    ${(L=>L?`<div class="gal" aria-label="Fotos"><div class="ph look-ph">${lookPic(L,m.name+" puesta")}</div><div class="ph">${pic({photo:col.photo||m.photo,name:m.name,color:col.color})}</div></div><button class="link gal-tip" onclick="const g=this.previousElementSibling;g.scrollBy({left:g.scrollLeft?-9999:9999,behavior:'smooth'})">Ver la prenda sola / puesta</button>`:`<div class="ph">${pic({photo:col.photo||m.photo,name:m.name,color:col.color})}</div>`)(lookOf(m.name,col.color))}
+    ${(L=>L?`<div class="gal" aria-label="Fotos"><div class="ph look-ph">${lookPic(L,m.name+" puesta")}</div><div class="ph">${pic({photo:col.photo||m.photo,name:m.name,color:col.color})}</div></div><button class="link gal-tip" data-act="gal">Ver la prenda sola / puesta</button>`:`<div class="ph">${pic({photo:col.photo||m.photo,name:m.name,color:col.color})}</div>`)(lookOf(m.name,col.color))}
     <div class="stack"><div class="k">${esc(m.season||"")}</div><h2>${esc(m.name)}</h2><div class="price">${money(it?it.price:m.price)}</div></div>
     ${m.colors.length>1||col.color?`<div class="stack"><div class="k">Color: ${esc(col.color||"")}</div><div class="sizes">${m.colors.map(c=>`<button class="size" data-act="color" data-k="${esc(c.color)}" aria-pressed="${c===col}" ><i style="background:${COLORS[norm(c.color)]||"var(--color-ink-3)"}"></i>${esc(c.color)}</button>`).join("")}</div></div>`:""}
     ${col.stock>0?`<div class="stack"><div class="k">¿Cuántas de cada talla?</div><div class="qgrid">${col.sizes.map(s=>{const q=U.qs[s.id]||0,max=s.stock>=3?20:s.stock;
@@ -503,6 +503,7 @@ function privHTML(){
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,k=b.dataset.k;
   if(b.tagName==="A"&&b.getAttribute("href")==="#")e.preventDefault();
+  if(a==="gal"){const g=b.previousElementSibling;g.scrollTo({left:g.scrollLeft>8?0:g.scrollWidth});return}
   if(a==="cat"){U.cat=k;U.season=""}
   else if(a==="season"){U.season=k}
   else if(a==="open"){U.open=k;U.size=null;U.qs={};const m=groups().find(x=>x.key===k);if(m){U.color=(m.colors.find(c=>c.color===b.dataset.c)||m.colors[0]).color;const ok=m.colors[0].sizes.filter(s=>s.stock>0);if(ok.length===1)U.size=ok[0].id}}
