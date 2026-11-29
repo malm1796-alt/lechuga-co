@@ -533,7 +533,7 @@ function renderData(id) {
   for (const r of db.prepare("SELECT product_id, SUM(qty) q FROM sale_items GROUP BY product_id").all()) if (sm.has(r.product_id)) sm.set(r.product_id, sm.get(r.product_id) - r.q);
   const photo = new Map(db.prepare("SELECT product_id, updated_at FROM photos").all().map(r => [r.product_id, r.updated_at]));
   const all = db.prepare("SELECT * FROM products WHERE active = 1").all(), url = p => `/api/fotos/${encodeURIComponent(p.id)}?v=${photo.get(p.id)}`;
-  const rank = s => ["XS", "S", "M", "L", "XL", "XXL"].indexOf(s) + 1 || 9, prices = {};
+  const rank = s => ["XS", "S", "M", "L", "XL", "XXL"].indexOf(s === "2XL" ? "XXL" : s) + 1 || 9, prices = {};
   const items = post.product_ids.map(pid => all.find(p => p.id === pid)).filter(Boolean).map(p => {
     const fam = all.filter(x => x.name === p.name && (x.season || "") === (p.season || "") && (x.color || "") === (p.color || "") && x.price > 0);
     const pr = fam.map(x => x.price); prices[p.id] = p.price;
@@ -550,10 +550,28 @@ function renderData(id) {
   return { post: { id: post.id, format: post.format, template: post.template, headline: post.headline, subline: post.subline, hook: post.hook },
     items, colors, prices, settings: { currency: st.currency, phone: st.phone, sale: st.sale, promo: st.promo, storeUrl: st.storeUrl } };
 }
+/* Biblioteca de diseños hechos a mano (p. ej. los de ChatGPT con modelo): data/publicidad/biblioteca/biblioteca.json
+   lista [{file, name, color}] (color null = cualquier color de esa prenda). Si una publicación de la cola es de esa prenda,
+   se usa ese diseño en lugar del automático, sin repetir el mismo en 4 días. No aplica a «adivina el precio» (el diseño trae precio). */
+const LIB = path.join(MEDIA, "biblioteca");
+function fromLibrary(id) {
+  let lib; try { lib = JSON.parse(fs.readFileSync(path.join(LIB, "biblioteca.json"), "utf8")); } catch { return false; }
+  const post = rowToPost(db.prepare("SELECT * FROM ad_posts WHERE id = ?").get(id) || {});
+  if (!post.id || post.format !== "post" || /adivina|cu[aá]nto crees/i.test(`${post.headline} ${post.hook}`)) return false;
+  const p = post.product_ids[0] && db.prepare("SELECT name, color FROM products WHERE id = ?").get(post.product_ids[0]);
+  if (!p) return false;
+  const recent = f => db.prepare("SELECT 1 FROM ad_log WHERE detail = ? AND ts > ?").get("Diseño de la biblioteca: " + f, Date.now() - 4 * 864e5);
+  const hit = lib.find(e => e.name === p.name && (!e.color || e.color === p.color) && fs.existsSync(path.join(LIB, e.file)) && !recent(e.file));
+  if (!hit) return false;
+  saveMedia(id, { data: "data:image/jpeg;base64," + fs.readFileSync(path.join(LIB, hit.file)).toString("base64"), prices: renderData(id).prices });
+  log(id, "diseño", true, "Diseño de la biblioteca: " + hit.file);
+  return true;
+}
 async function autoDesign(onChange) {
   if (!cfg().autoPlan || !EDGE) return;
   const rows = db.prepare("SELECT id FROM ad_posts WHERE status = 'diseñar' AND format IN ('post','historia') AND scheduled_at < ? ORDER BY scheduled_at LIMIT 2").all(Date.now() + 40 * 36e5);
   for (const { id } of rows) {
+    if (fromLibrary(id)) { onChange(); continue; }
     await new Promise(r => execFile(EDGE, ["--headless=new", "--disable-gpu", "--hide-scrollbars", `--user-data-dir=${path.join(DATA, "edge-diseno")}`, "--virtual-time-budget=45000", "--dump-dom",
       `http://localhost:${PORT}/caja/render.html?id=${id}`], { windowsHide: true, timeout: 150e3 }, () => r()));
     const ok = db.prepare("SELECT status FROM ad_posts WHERE id = ?").get(id);

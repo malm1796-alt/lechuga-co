@@ -12,7 +12,7 @@
 - Ubicación de la tienda: El Pasito, pasillo 2A, Chihuahua (atiende Alonso). Entregas: llamar al 614 138 3986 para ponerse de acuerdo.
 - Marketplace: las publicaciones salen del perfil personal de Alonso, así que los mensajes llegan a su Messenger personal (no a una página). El saludo que usa: «¡Sí, claro! Buen día 😊 Todavía está disponible. Estamos en El Pasito, pasillo 2A, con Alonso. Si prefieres entrega, márcame al 614 138 3986 y nos ponemos de acuerdo. ¡A tus órdenes!»
 
-## Catálogo en línea (precios reales, MXN; tallas S, M, L, XL; existencias limitadas)
+## Catálogo en línea (precios reales, MXN; tallas S, M, L, XL y 2XL/XXL, confirmado 28 nov 2026; existencias limitadas)
 | Prenda | Colores | Precio |
 |---|---|---|
 | Camisa de Franela Ligera | Cuadros negro y blanco | $350 |
@@ -44,3 +44,5 @@ Características visibles en las fotos (se pueden usar): acolchada con capucha i
 - Campaña navideña: crema con luces navideñas sutiles (rojo #a3262a, verde pino #1f4a37, dorado), copos dibujados.
 - Concepto pedido: "ESTA NAVIDAD, REGALA ESTILO. REGALA LECHUGA & CO."
 - Logo oficial del Buen Fin disponible (recortado) para piezas hasta el 30 de nov.
+- Diseños con modelo hechos en ChatGPT (aprobados por la familia, 28 nov 2026): campana-navidad/disenos-chatgpt/. Fondos en Chihuahua (Distrito Uno, Cerro Grande, Catedral, Ángel de la Libertad). El agente los usa antes que sus propios diseños (data/publicidad/biblioteca) y están en la tienda en línea («Así se ven puestas»).
+- Tarjeta de contacto (ChatGPT) menciona «Calle Juárez y 27, El Pasito, pasillo 2A, Local 5» e Instagram @lechuga.co: por confirmar con Alonso antes de publicarla.

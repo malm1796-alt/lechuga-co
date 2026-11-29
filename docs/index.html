@@ -126,6 +126,11 @@ html{background:var(--color-ground)}
 .sect{padding-block:var(--s9) 0}
 .sect-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:var(--s4);margin-bottom:var(--s6)}
 .sect-h{font-size:var(--t-xl);letter-spacing:-.02em}
+.looks{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,300px);gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--s3);scrollbar-width:thin}
+.look{scroll-snap-align:start;padding:0;border:0;background:none;cursor:pointer;border-radius:var(--radius);overflow:hidden;align-self:start}
+.look img{display:block;width:100%;height:auto;transition:transform var(--dur) var(--ease)}
+.look:hover img,.look:focus-visible img{transform:scale(1.02)}
+.look-tip{font-size:var(--t-sm);color:var(--color-ink-3)}
 .cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--gap)}
 .cat{display:grid;gap:var(--s3);text-decoration:none;min-width:0}
 .cat-ph{position:relative;aspect-ratio:4/3;display:grid;place-items:center}
@@ -314,6 +319,13 @@ const sale=()=>{const s=C.settings.sale;if(!s||!s.percent)return null;const d=to
   if((!s.start||d>=s.start)&&(!s.end||d<=s.end))return {...s,now:true};
   if(s.start&&d<s.start&&(new Date(s.start+"T12:00")-new Date())<21*864e5)return {...s,soon:true};return null};
 
+const LOOKS=[
+  {f:"pana-borrega-cafe-navidad",name:"Chamarra de Pana con Forro Borrega",color:"Café",h:853},
+  {f:"franela-con-borrega-cuadros",name:"Chamarra de Franela con Borrega",color:"Cuadros café",h:700},
+  {f:"impermeable-verde-olivo",name:"Chamarra Impermeable",color:"Verde olivo",h:700},
+  {f:"camisa-franela-ligera",name:"Camisa de Franela Ligera",h:800},
+  {f:"neopreno-negra",name:"Chamarra de Neopreno",h:700},
+  {f:"pana-borrega-negra",name:"Chamarra de Pana con Forro Borrega",color:"Negro",h:853}];
 function render(){
   const all=groups(),st=C.settings,pr=promo(),sl=sale(),n=U.bag.reduce((a,b)=>a+b.qty,0);
   const seasons=[...new Set(all.map(m=>m.season).filter(Boolean))];
@@ -321,6 +333,8 @@ function render(){
   const q=norm(U.q);
   const list=all.filter(m=>(!U.cat||m.category===U.cat)&&(!U.season||m.season===U.season)&&(!q||norm([m.name,m.category,...m.colors.map(c=>c.color)].join(" ")).includes(q)));
   const cats=[...new Set(all.map(m=>m.category).filter(Boolean))];
+  // Fotos con modelo (lookbook): solo de prendas que siguen en el catálogo.
+  const looks=LOOKS.map(l=>({...l,m:all.find(m=>m.name===l.name)})).filter(l=>l.m);
   const order=(st.categories||[]);cats.sort((a,b)=>(order.indexOf(a)+1||99)-(order.indexOf(b)+1||99));
   const bar=sl&&sl.now?`<b>${esc(sl.title)}:</b> ${sl.percent}% en toda la tienda hasta el ${fdate(sl.end)}.`:sl&&sl.soon?`<b>Muy pronto, ${esc(sl.title)}:</b> ${sl.percent}% en toda la tienda del ${fdate(sl.start)} al ${fdate(sl.end)}.`:pr?`<b>${esc(pr.title)}:</b> ${pr.percent}% en tu primera compra al registrarte.`:esc(st.tagline||"");
   let h=`${bar?`<div class="bar">${bar}</div>`:""}
@@ -345,6 +359,7 @@ function render(){
       <h2>${esc(pr.title)}, ${pr.percent}% en tu primera compra</h2><p>Prepárate para la temporada de frío.</p>
       <ul><li>Al registrarte como cliente.</li><li>Compra mínima de ${money(pr.minimum)} MXN.</li>${pr.end?`<li>Válido hasta el ${fdate(pr.end)}.</li>`:""}</ul>
       <button class="link" data-act="reg">${U.firstBuy?"Ya estás registrado":"Registrarme ahora"}</button></div></section>`:""}
+    ${looks.length?`<section class="wrap sect" id="looks"><div class="sect-top"><h2 class="sect-h">Así se ven puestas</h2><span class="look-tip">Toca una para ver tallas y colores</span></div><div class="looks">${looks.map(l=>`<button class="look" data-act="open" data-k="${l.m.key}" data-c="${esc(l.color||"")}"><img src="lookbook/${l.f}.webp" alt="${esc(l.m.name)}" loading="lazy" width="640" height="${l.h}"></button>`).join("")}</div></section>`:""}
     ${cats.length?`<section class="wrap sect"><div class="sect-top"><h2 class="sect-h">Compra por categoría</h2></div><div class="cats">${cats.slice(0,4).map(c=>{
       const m=all.find(x=>x.category===c&&x.photo),src=m?m.photo:CAT_IMG[norm(c)];
       return `<a class="cat" href="#coleccion" data-act="cat" data-k="${esc(c)}"><span class="cat-ph">${src?`<img data-cut src="${esc(src)}" alt="" loading="lazy">`:MTN}</span><span class="cat-t"><b>${esc(c)}</b><span>${esc(CAT_SUB[norm(c)]||"Ver colección")}</span></span></a>`}).join("")}</div></section>`:""}
@@ -482,7 +497,7 @@ document.addEventListener("click",e=>{
   if(b.tagName==="A"&&b.getAttribute("href")==="#")e.preventDefault();
   if(a==="cat"){U.cat=k;U.season=""}
   else if(a==="season"){U.season=k}
-  else if(a==="open"){U.open=k;U.size=null;U.qs={};const m=groups().find(x=>x.key===k);if(m){U.color=m.colors[0].color;const ok=m.colors[0].sizes.filter(s=>s.stock>0);if(ok.length===1)U.size=ok[0].id}}
+  else if(a==="open"){U.open=k;U.size=null;U.qs={};const m=groups().find(x=>x.key===k);if(m){U.color=(m.colors.find(c=>c.color===b.dataset.c)||m.colors[0]).color;const ok=m.colors[0].sizes.filter(s=>s.stock>0);if(ok.length===1)U.size=ok[0].id}}
   else if(a==="color"){U.color=k;U.size=null;U.qs={}}
   else if(a==="qinc"){U.qs[k]=(U.qs[k]||0)+1}
   else if(a==="qdec"){U.qs[k]=Math.max(0,(U.qs[k]||0)-1)}

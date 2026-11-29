@@ -1,5 +1,5 @@
 {
- "publishedAt": 1795885577558,
+ "publishedAt": 1795916028176,
  "settings": {
   "name": "Lechuga & Co.",
   "tagline": "American Clothing desde 1990",
@@ -91,6 +91,18 @@
    "stock": 0
   },
   {
+   "id": "camisa-de-franela-ligera-cuadros-negro-y-blanco-2xl",
+   "name": "Camisa de Franela Ligera",
+   "category": "Camisas de franela",
+   "season": "Otoño-Invierno 2026",
+   "size": "2XL",
+   "color": "Cuadros negro y blanco",
+   "price": 350,
+   "desc": "Tela suave y ligera · Diseño clásico y versátil · Cuello clásico · Dos bolsillos frontales con solapa y botón · Puño con botón",
+   "photo": "fotos/d785dc38385ffc1f.jpg",
+   "stock": 0
+  },
+  {
    "id": "chamarra-acolchada-negro-s",
    "name": "Chamarra Acolchada",
    "category": "Chamarras",
@@ -132,6 +144,18 @@
    "category": "Chamarras",
    "season": "Otoño-Invierno 2026",
    "size": "XL",
+   "color": "Negro",
+   "price": 650,
+   "desc": "Ligera y abrigadora · Diseño acolchado · Capucha integrada con interior afelpado · Forro interior suave y térmico · Cierre frontal de alta calidad · Bolsillos laterales con cierre · Puños elásticos",
+   "photo": "fotos/3bf05661ebfbfa32.jpg",
+   "stock": 0
+  },
+  {
+   "id": "chamarra-acolchada-negro-2xl",
+   "name": "Chamarra Acolchada",
+   "category": "Chamarras",
+   "season": "Otoño-Invierno 2026",
+   "size": "2XL",
    "color": "Negro",
    "price": 650,
    "desc": "Ligera y abrigadora · Diseño acolchado · Capucha integrada con interior afelpado · Forro interior suave y térmico · Cierre frontal de alta calidad · Bolsillos laterales con cierre · Puños elásticos",
@@ -235,6 +259,30 @@
    "stock": 0
   },
   {
+   "id": "chamarra-bomber-cafe-2xl",
+   "name": "Chamarra Bomber",
+   "category": "Chamarras",
+   "season": "Otoño-Invierno 2026",
+   "size": "2XL",
+   "color": "Café",
+   "price": 500,
+   "desc": "Ligera y versátil · Tela ligera y cómoda · Diseño clásico y moderno · Cuello tipo bomber · Cierre frontal de alta calidad · Puños elásticos acanalados · Forro interior suave · Dos bolsillos laterales",
+   "photo": "fotos/4aba2d4d8ada21de.jpg",
+   "stock": 0
+  },
+  {
+   "id": "chamarra-bomber-negro-2xl",
+   "name": "Chamarra Bomber",
+   "category": "Chamarras",
+   "season": "Otoño-Invierno 2026",
+   "size": "2XL",
+   "color": "Negro",
+   "price": 500,
+   "desc": "Ligera y versátil · Tela ligera y cómoda · Diseño clásico y moderno · Cuello tipo bomber · Cierre frontal de alta calidad · Puños elásticos acanalados · Forro interior suave · Dos bolsillos laterales",
+   "photo": "fotos/5d39cb912a60fc45.jpg",
+   "stock": 0
+  },
+  {
    "id": "chamarra-impermeable-verde-olivo-s",
    "name": "Chamarra Impermeable",
    "category": "Chamarras",
@@ -324,6 +372,30 @@
    "category": "Chamarras",
    "season": "Otoño-Invierno 2026",
    "size": "XL",
+   "color": "Negro",
+   "price": 1100,
+   "desc": "Cálida, versátil y funcional · Tela ligera repelente al agua · Gorro ajustable y afelpado · Forro interior acolchado con cuadrícula · Cuello afelpado · Bolsillos laterales con cierre · Puños ajustables",
+   "photo": "fotos/43b43cf2977e4780.jpg",
+   "stock": 0
+  },
+  {
+   "id": "chamarra-impermeable-verde-olivo-2xl",
+   "name": "Chamarra Impermeable",
+   "category": "Chamarras",
+   "season": "Otoño-Invierno 2026",
+   "size": "2XL",
+   "color": "Verde olivo",
+   "price": 1100,
+   "desc": "Cálida, versátil y funcional · Tela exterior impermeable y resistente · Forro interior acolchado con cuadrícula · Cuello afelpado · Doble cierre (chamarra + forro interior) · Bolsillos laterales con cierre · Puños ajustables",
+   "photo": "fotos/87b2db8304afe047.jpg",
+   "stock": 0
+  },
+  {
+   "id": "chamarra-impermeable-negro-2xl",
+   "name": "Chamarra Impermeable",
+   "category": "Chamarras",
+   "season": "Otoño-Invierno 2026",
+   "size": "2XL",
    "color": "Negro",
    "price": 1100,
    "desc": "Cálida, versátil y funcional · Tela ligera repelente al agua · Gorro ajustable y afelpado · Forro interior acolchado con cuadrícula · Cuello afelpado · Bolsillos laterales con cierre · Puños ajustables",
@@ -427,6 +499,30 @@
    "stock": 0
   },
   {
+   "id": "chamarra-tipo-camisa-cafe-2xl",
+   "name": "Chamarra Tipo Camisa",
+   "category": "Chamarras",
+   "season": "Otoño-Invierno 2026",
+   "size": "2XL",
+   "color": "Café",
+   "price": 700,
+   "desc": "Cálida y versátil · Tela tipo pana suave y cálida · Bolsillo interior (uno en cada lado) · Bolsillos en el pecho con solapa y botón · Bolsillos laterales · Cierre frontal con botones · Puños con botón",
+   "photo": "fotos/f5bc3d2c0b7aae19.jpg",
+   "stock": 0
+  },
+  {
+   "id": "chamarra-tipo-camisa-negro-2xl",
+   "name": "Chamarra Tipo Camisa",
+   "category": "Chamarras",
+   "season": "Otoño-Invierno 2026",
+   "size": "2XL",
+   "color": "Negro",
+   "price": 700,
+   "desc": "Cálida y versátil · Tela suave y cálida · Forro interior térmico y suave · Bolsillo interior (uno en cada lado) · Bolsillos en el pecho con solapa y botón · Bolsillos laterales · Cierre frontal con botones · Puños con botón",
+   "photo": "fotos/a5c364462704323d.jpg",
+   "stock": 0
+  },
+  {
    "id": "chamarra-de-franela-ligera-tipo-camisa-negro-s",
    "name": "Chamarra de Franela Ligera Tipo Camisa",
    "category": "Chamarras",
@@ -468,6 +564,18 @@
    "category": "Chamarras",
    "season": "Otoño-Invierno 2026",
    "size": "XL",
+   "color": "Negro",
+   "price": 700,
+   "desc": "Tela suave y ligera · Diseño clásico y versátil · Cuello clásico · Dos bolsillos frontales con solapa y botón · Detalle en mangas con botones",
+   "photo": "fotos/f0ea64530c7602ee.jpg",
+   "stock": 0
+  },
+  {
+   "id": "chamarra-de-franela-ligera-tipo-camisa-negro-2xl",
+   "name": "Chamarra de Franela Ligera Tipo Camisa",
+   "category": "Chamarras",
+   "season": "Otoño-Invierno 2026",
+   "size": "2XL",
    "color": "Negro",
    "price": 700,
    "desc": "Tela suave y ligera · Diseño clásico y versátil · Cuello clásico · Dos bolsillos frontales con solapa y botón · Detalle en mangas con botones",
@@ -619,6 +727,42 @@
    "stock": 0
   },
   {
+   "id": "chamarra-de-franela-con-borrega-cuadros-azul-marino-2xl",
+   "name": "Chamarra de Franela con Borrega",
+   "category": "Camisas de franela",
+   "season": "Otoño-Invierno 2026",
+   "size": "2XL",
+   "color": "Cuadros azul marino",
+   "price": 600,
+   "desc": "Exterior de franela de alta calidad · Forro interior tipo borrega (térmico) · Interior suave y abrigador · 2 bolsillos en pecho con solapa y botón · Botones reforzados · Cuello clásico con estructura",
+   "photo": "fotos/6c03a343591df825.jpg",
+   "stock": 0
+  },
+  {
+   "id": "chamarra-de-franela-con-borrega-cuadros-azul-2xl",
+   "name": "Chamarra de Franela con Borrega",
+   "category": "Camisas de franela",
+   "season": "Otoño-Invierno 2026",
+   "size": "2XL",
+   "color": "Cuadros azul",
+   "price": 600,
+   "desc": "Exterior de franela de alta calidad · Forro interior tipo borrega (térmico) · Interior suave y abrigador · 2 bolsillos en pecho con solapa y botón · Botones reforzados · Cuello clásico con estructura",
+   "photo": "fotos/867e9fb388445fc4.jpg",
+   "stock": 0
+  },
+  {
+   "id": "chamarra-de-franela-con-borrega-cuadros-cafe-2xl",
+   "name": "Chamarra de Franela con Borrega",
+   "category": "Camisas de franela",
+   "season": "Otoño-Invierno 2026",
+   "size": "2XL",
+   "color": "Cuadros café",
+   "price": 600,
+   "desc": "Exterior de franela de alta calidad · Forro interior tipo borrega (térmico) · Interior suave y abrigador · 2 bolsillos en pecho con solapa y botón · Botones reforzados · Cuello clásico con estructura",
+   "photo": "fotos/7802e61e81cc6680.jpg",
+   "stock": 0
+  },
+  {
    "id": "chamarra-de-neopreno-negro-s",
    "name": "Chamarra de Neopreno",
    "category": "Chamarras",
@@ -660,6 +804,18 @@
    "category": "Chamarras",
    "season": "Otoño-Invierno 2026",
    "size": "XL",
+   "color": "Negro",
+   "price": 650,
+   "desc": "Cálida, ligera y funcional · Tela de neopreno resistente al agua · Forro interior térmico y suave · Cuello alto con protección · Bolsillo en el pecho y bolsillos laterales con cierre · Ajuste inferior con elástico",
+   "photo": "fotos/0614a5bc91d2ecf5.jpg",
+   "stock": 0
+  },
+  {
+   "id": "chamarra-de-neopreno-negro-2xl",
+   "name": "Chamarra de Neopreno",
+   "category": "Chamarras",
+   "season": "Otoño-Invierno 2026",
+   "size": "2XL",
    "color": "Negro",
    "price": 650,
    "desc": "Cálida, ligera y funcional · Tela de neopreno resistente al agua · Forro interior térmico y suave · Cuello alto con protección · Bolsillo en el pecho y bolsillos laterales con cierre · Ajuste inferior con elástico",
@@ -756,6 +912,30 @@
    "category": "Chamarras",
    "season": "Otoño-Invierno 2026",
    "size": "XL",
+   "color": "Negro",
+   "price": 650,
+   "desc": "Cálida, clásica y resistente · Tela exterior de pana · Forro interior y cuello tipo borrega · Bolsillos en pecho con solapa y botón · Bolsillos laterales · Botones decorativos · Puños con botón",
+   "photo": "fotos/df5fdcc69bac57e2.jpg",
+   "stock": 0
+  },
+  {
+   "id": "chamarra-de-pana-con-forro-borrega-cafe-2xl",
+   "name": "Chamarra de Pana con Forro Borrega",
+   "category": "Chamarras",
+   "season": "Otoño-Invierno 2026",
+   "size": "2XL",
+   "color": "Café",
+   "price": 650,
+   "desc": "Cálida, clásica y resistente · Tela exterior de pana · Forro interior y cuello tipo borrega · Bolsillos en pecho con solapa y botón · Bolsillos laterales · Botones decorativos · Puños con botón",
+   "photo": "fotos/4055f8c7a5fbd90a.jpg",
+   "stock": 0
+  },
+  {
+   "id": "chamarra-de-pana-con-forro-borrega-negro-2xl",
+   "name": "Chamarra de Pana con Forro Borrega",
+   "category": "Chamarras",
+   "season": "Otoño-Invierno 2026",
+   "size": "2XL",
    "color": "Negro",
    "price": 650,
    "desc": "Cálida, clásica y resistente · Tela exterior de pana · Forro interior y cuello tipo borrega · Bolsillos en pecho con solapa y botón · Bolsillos laterales · Botones decorativos · Puños con botón",
