@@ -45,6 +45,11 @@ p{margin:0}
 .k{font-size:var(--t-sm);color:var(--color-ink-3)}
 .note{font-size:var(--t-sm);color:var(--color-ink-2)}
 /* botones: uno lleno, dorado, por pantalla */
+.hero-btns{display:flex;flex-wrap:wrap;gap:var(--s3)}
+.btn.ghost{background:rgb(13 21 29 / .45);color:#fff;border-color:var(--color-gold)}
+.btn.ghost:hover{background:rgb(13 21 29 / .7)}
+.btn svg,.pdf-link svg{width:18px;height:18px;flex:none}
+.pdf-link{display:inline-flex;align-items:center;gap:var(--s2);margin-top:var(--s3);color:var(--color-gold-dk);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:48px;padding:0 var(--s6);border:1px solid var(--color-gold);border-radius:var(--radius);background:var(--color-gold);color:var(--color-on-gold);font:500 var(--t-md)/1 var(--font-main);text-decoration:none;cursor:pointer;transition:background-color var(--dur) var(--ease),transform var(--dur) var(--ease)}
 .btn:hover{background:var(--color-gold-2)}
 .btn:active{transform:translateY(1px)}
@@ -349,6 +354,7 @@ const LOOKS=[
   {f:"sudadera-original-deluxe-negro",name:"Sudadera Original Deluxe",h:700,pos:1},
   {f:"cascada-retro-gris",name:"Chamarra Cascada Retro",h:700,pos:1}];
 // Fotos de catálogo con modelo y sin textos (lookbook/catalogo/), por prenda y color.
+const ICON_PDF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 12v6m-3-3 3 3 3-3"/></svg>';
 const CATF={"Chamarra Acolchada|Negro":"acolchada-negro","Chamarra Bomber|Café":"bomber-cafe","Chamarra Bomber|Negro":"bomber-negro",
   "Chamarra Impermeable|Negro":"impermeable-negro","Chamarra Tipo Camisa|Café":"tipo-camisa-cafe","Chamarra Tipo Camisa|Negro":"tipo-camisa-negro",
   "Chamarra de Franela Ligera Tipo Camisa|Negro":"franela-ligera-tipo-camisa-negro",
@@ -378,7 +384,7 @@ function render(){
   <section class="hero" id="inicio"><img class="hero-img" src="marca/portada-invierno.webp" alt="Hombre con chamarra de invierno frente a montañas nevadas" fetchpriority="high">
     <div class="wrap hero-copy"><h1>El frío, con estilo</h1>
     <p>Chamarras, sudaderas, camisas de franela y chalecos. Colección ${esc(featured)}.</p>
-    <a class="btn" href="#coleccion">Ver la colección</a></div></section>
+    <div class="hero-btns"><a class="btn" href="#coleccion">Ver la colección</a><a class="btn ghost" href="catalogo-lechuga.pdf?v=${C.publishedAt||""}" target="_blank" rel="noopener">${ICON_PDF}Catálogo en PDF</a></div></div></section>
   <main>
     <ul class="wrap facts" aria-label="Por qué comprar aquí">
       <li>${icon("truck",28)}<b>Envíos a todo México</b><span>Rápidos y seguros</span></li>
@@ -394,7 +400,7 @@ function render(){
       const m=all.find(x=>x.category===c&&x.photo),src=m?m.photo:CAT_IMG[norm(c)];
       const cf=all.filter(x=>x.category===c).flatMap(x=>x.colors.map(k=>CATF[x.name+"|"+k.color])).find(Boolean);
       return `<a class="cat" href="#coleccion" data-act="cat" data-k="${esc(c)}"><span class="cat-ph">${cf?catPic(cf,""):src?`<img data-cut src="${esc(src)}" alt="" loading="lazy">`:MTN}</span><span class="cat-t"><b>${esc(c)}</b><span>${esc(CAT_SUB[norm(c)]||"Ver colección")}</span></span></a>`}).join("")}</div></section>`:""}
-    <section class="claro" id="coleccion"><svg class="luces" aria-hidden="true" preserveAspectRatio="none"><defs><pattern id="serie" width="96" height="56" patternUnits="userSpaceOnUse"><path class="cable" d="M0 6Q24 30 48 6T96 6"/><g><rect x="10" y="12" width="3" height="5" class="cable"/><ellipse class="r" cx="11.5" cy="24" rx="5" ry="8"/></g><g><rect x="46.5" y="6" width="3" height="5" class="cable"/><ellipse class="o" cx="48" cy="18" rx="5" ry="8"/></g><g><rect x="82" y="12" width="3" height="5" class="cable"/><ellipse class="v" cx="83.5" cy="24" rx="5" ry="8"/></g></pattern></defs><rect width="100%" height="56" fill="url(#serie)"/></svg><div class="wrap"><div class="sect-top"><div><h2 class="sect-h">${esc(U.cat||"Colección "+featured)}</h2><p class="navidad">Regala abrigo esta Navidad.</p></div>
+    <section class="claro" id="coleccion"><svg class="luces" aria-hidden="true" preserveAspectRatio="none"><defs><pattern id="serie" width="96" height="56" patternUnits="userSpaceOnUse"><path class="cable" d="M0 6Q24 30 48 6T96 6"/><g><rect x="10" y="12" width="3" height="5" class="cable"/><ellipse class="r" cx="11.5" cy="24" rx="5" ry="8"/></g><g><rect x="46.5" y="6" width="3" height="5" class="cable"/><ellipse class="o" cx="48" cy="18" rx="5" ry="8"/></g><g><rect x="82" y="12" width="3" height="5" class="cable"/><ellipse class="v" cx="83.5" cy="24" rx="5" ry="8"/></g></pattern></defs><rect width="100%" height="56" fill="url(#serie)"/></svg><div class="wrap"><div class="sect-top"><div><h2 class="sect-h">${esc(U.cat||"Colección "+featured)}</h2><p class="navidad">Regala abrigo esta Navidad.</p><a class="pdf-link" href="catalogo-lechuga.pdf?v=${C.publishedAt||""}" target="_blank" rel="noopener">${ICON_PDF}Descarga el catálogo completo en PDF</a></div>
       ${seasons.length>1||U.cat?`<div class="filters">${seasons.length>1?`<button class="chip" data-act="season" data-k="" aria-pressed="${!U.season}">Todas</button>${seasons.map(s=>`<button class="chip" data-act="season" data-k="${esc(s)}" aria-pressed="${U.season===s}">${esc(s)}</button>`).join("")}`:""}${U.cat?`<button class="chip" data-act="cat" data-k="">Quitar filtro: ${esc(U.cat)}</button>`:""}</div>`:""}</div>
       ${list.length?`<div class="grid">${list.map(m=>`<button class="card" id="p-${esc(m.colors[0].sizes[0].id)}" data-act="open" data-k="${m.key}"><div class="ph">${(f=>f?catPic(f,m.name):pic(m))(m.colors.map(c=>CATF[m.name+"|"+c.color]).find(Boolean))}</div>${m.stock<=0?'<span class="flag">Pregunta disponibilidad</span>':m.stock<=2?'<span class="flag">Últimas piezas</span>':""}
         <div class="info"><span class="n">${esc(m.name)}</span><span class="k">${m.colors.length>1?m.colors.length+" colores":esc(m.colors[0].color||"")}</span><span class="p">${money(m.price)}</span>${m.colors.length>1?`<span class="dots">${m.colors.map(x=>`<i style="background:${COLORS[norm(x.color)]||"var(--color-ink-3)"}" title="${esc(x.color)}"></i>`).join("")}</span>`:""}</div></button>`).join("")}</div>`
@@ -410,7 +416,7 @@ function render(){
       <div><h3>Dónde estamos</h3><span class="note">${esc(st.city||"México")}. Envío a domicilio en la ciudad de Chihuahua.</span></div></div></section>
   </main>
   <footer><div class="wrap foot"><div><a class="brand" href="#inicio">${MTN}<span>Lechuga &amp; Co.</span></a><p style="margin-top:var(--s4)">Ropa y básicos de temporada desde 1990.<br>${esc(st.city||"")}</p></div>
-    <div><h3>Explora</h3><nav aria-label="Explora"><a href="#coleccion">Colección ${esc(featured)}</a>${!sl&&pr?'<a href="#promocion">Promociones</a>':""}<a href="#nosotros">Nosotros</a></nav></div>
+    <div><h3>Explora</h3><nav aria-label="Explora"><a href="#coleccion">Colección ${esc(featured)}</a>${!sl&&pr?'<a href="#promocion">Promociones</a>':""}<a href="#nosotros">Nosotros</a><a href="catalogo-lechuga.pdf?v=${C.publishedAt||""}" target="_blank" rel="noopener">Catálogo en PDF</a></nav></div>
     <div><h3>Atención</h3><nav aria-label="Atención">${st.phone?`<a href="${esc(wa("Hola 👋"))}" target="_blank" rel="noopener">WhatsApp</a>`:""}<a href="#" data-act="reg">Registro de clientes</a><a href="#" data-act="priv">Aviso de privacidad</a></nav></div></div>
     <div class="wrap legal">© ${new Date().getFullYear()} Lechuga &amp; Co.${C.publishedAt?` Catálogo actualizado el ${new Date(C.publishedAt).toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric"})}. Existencias sujetas a disponibilidad.`:""}</div></footer>`;
   h+=sheetHTML(all)+bagHTML()+regHTML()+privHTML();

@@ -282,16 +282,20 @@ async function publishStore() {
     items };
   fs.writeFileSync(path.join(DOCS, "catalogo.json"), JSON.stringify(catalog, null, 1));
   try { require("./feed-meta").writeMetaFeed(); } catch (e) { console.log("  Catálogo de Meta: no se pudo generar:", e.message); }
+  // Catálogo en PDF para descargar desde la página (docs/catalogo-lechuga.pdf). Si falla, la tienda se publica igual.
+  await new Promise(r => require("node:child_process").execFile("python", [path.join(__dirname, "catalogo-pdf.py")], { timeout: 180e3, windowsHide: true },
+    e => { if (e) console.log("  Catálogo PDF: no se pudo generar:", e.message.slice(0, 200)); r(); }));
   if (!fs.existsSync(path.join(ROOT, ".git"))) return { ok: true, pushed: false, message: "Catálogo generado. Falta conectar la carpeta con GitHub para subirlo." };
   // Con una base de datos de prueba (LECHUGA_DB) nunca se sube nada a la página real.
   if (process.env.LECHUGA_DB) return { ok: true, pushed: false, message: "Catálogo generado (modo de prueba: no se subió a GitHub)." };
-  await git(["add", "-A", "docs/catalogo.json", "docs/fotos", "docs/catalogo-meta.csv"]);
+  await git(["add", "-A", "docs/catalogo.json", "docs/fotos", "docs/catalogo-meta.csv", "docs/catalogo-lechuga.pdf"]);
   const c = await git(["commit", "-m", "Actualiza catálogo de la tienda"]);
   if (!c.ok && !/nothing to commit|nada para hacer commit/i.test(c.out)) return { ok: false, pushed: false, message: "No se pudo guardar el cambio en git: " + c.out.slice(0, 300) };
   const p = await git(["push"]);
   // El bot de WhatsApp toma los mismos precios y modelos (se sube en segundo plano, tarda ~1 minuto).
-  if (p.ok) botSync.syncBot().then(r => { if (!r.ok) console.log("  Bot de WhatsApp: no se pudo actualizar el catálogo:", r.error || r.skipped); });
-  return p.ok ? { ok: true, pushed: true, message: "Tienda publicada. GitHub tarda 1 o 2 minutos en mostrar los cambios; el bot de WhatsApp se actualiza en un minuto." }
+  // Bot de WhatsApp apagado (29-nov-2026): ya no se vuelve a subir al publicar. Para reactivarlo, quitar "false &&".
+  if (false && p.ok) botSync.syncBot().then(r => { if (!r.ok) console.log("  Bot de WhatsApp: no se pudo actualizar el catálogo:", r.error || r.skipped); });
+  return p.ok ? { ok: true, pushed: true, message: "Tienda publicada. GitHub tarda 1 o 2 minutos en mostrar los cambios." }
     : { ok: false, pushed: false, message: "Se generó el catálogo pero no se pudo subir a GitHub: " + p.out.slice(0, 300) };
 }
 
@@ -326,7 +330,7 @@ const BI = {
 };
 
 /* ---------- archivos estáticos (docs/) ---------- */
-const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
+const MIME = { ".pdf": "application/pdf", ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".json": "application/json; charset=utf-8", ".jpg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json" };
 function serveStatic(req, res, pathname) {
   let rel = decodeURIComponent(pathname);
