@@ -281,10 +281,11 @@ async function publishStore() {
       sale: st.sale && st.sale.active ? { title: st.sale.title, percent: st.sale.percent, minimum: st.sale.minimum, start: st.sale.start, end: st.sale.end } : null },
     items };
   fs.writeFileSync(path.join(DOCS, "catalogo.json"), JSON.stringify(catalog, null, 1));
+  try { require("./feed-meta").writeMetaFeed(); } catch (e) { console.log("  Catálogo de Meta: no se pudo generar:", e.message); }
   if (!fs.existsSync(path.join(ROOT, ".git"))) return { ok: true, pushed: false, message: "Catálogo generado. Falta conectar la carpeta con GitHub para subirlo." };
   // Con una base de datos de prueba (LECHUGA_DB) nunca se sube nada a la página real.
   if (process.env.LECHUGA_DB) return { ok: true, pushed: false, message: "Catálogo generado (modo de prueba: no se subió a GitHub)." };
-  await git(["add", "-A", "docs/catalogo.json", "docs/fotos"]);
+  await git(["add", "-A", "docs/catalogo.json", "docs/fotos", "docs/catalogo-meta.csv"]);
   const c = await git(["commit", "-m", "Actualiza catálogo de la tienda"]);
   if (!c.ok && !/nothing to commit|nada para hacer commit/i.test(c.out)) return { ok: false, pushed: false, message: "No se pudo guardar el cambio en git: " + c.out.slice(0, 300) };
   const p = await git(["push"]);
