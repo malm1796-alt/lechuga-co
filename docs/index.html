@@ -163,7 +163,8 @@ img[data-cut].ok{opacity:1}
 .luces .cable{fill:none;stroke:var(--color-pine);stroke-width:2}
 .luces .r{fill:var(--color-holly)} .luces .o{fill:var(--color-light-gold)} .luces .v{fill:var(--color-pine-2)}
 @media (prefers-reduced-motion:no-preference){.luces .r{animation:titila 2.2s ease-in-out infinite alternate}.luces .o{animation:titila 2.2s .7s ease-in-out infinite alternate}.luces .v{animation:titila 2.2s 1.4s ease-in-out infinite alternate}}
-.claro .ph::after{background:radial-gradient(closest-side,var(--color-floor-claro),transparent)}
+.look-ph::after,.card .ph:has(.lk)::after{display:none}
+.sheet .ph::after,.claro .ph::after{background:radial-gradient(closest-side,var(--color-floor-claro),transparent)}
 @keyframes titila{from{opacity:1}to{opacity:.35}}
 .navidad{font-size:var(--t-md);color:var(--color-holly);margin-top:var(--s2)}
 .claro .ph{background:radial-gradient(ellipse 85% 70% at 50% 30%,var(--color-paper) 0%,var(--color-paper-2) 100%)}
@@ -221,7 +222,11 @@ footer{margin-top:var(--s10);border-top:1px solid var(--color-rule);color:var(--
 .sheet .x{align-self:flex-end;min-height:44px;font-size:var(--t-sm);color:var(--color-ink-2);transition:color var(--dur) var(--ease)}
 .sheet .x:hover{color:var(--color-ink)}
 .sheet .x:active{opacity:.8}
-.sheet .ph{aspect-ratio:4/5}
+.sheet .ph{aspect-ratio:4/5;background:radial-gradient(ellipse 85% 70% at 50% 30%,var(--color-paper) 0%,var(--color-paper-2) 100%)}
+.ph img.lk{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;object-position:50% 20%}
+.gal{display:grid;grid-auto-flow:column;grid-auto-columns:100%;gap:var(--s2);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal>.ph{scroll-snap-align:start}
+.gal-tip{margin-top:calc(var(--s2)*-1)}
 .stack{display:grid;gap:var(--s2)}
 .price{font-size:var(--t-lg);color:var(--color-gold)}
 .specs{margin:0;padding-left:var(--s4);font-size:var(--t-sm);display:grid;gap:var(--s1);color:var(--color-ink-2)}
@@ -321,11 +326,14 @@ const sale=()=>{const s=C.settings.sale;if(!s||!s.percent)return null;const d=to
 
 const LOOKS=[
   {f:"pana-borrega-cafe-navidad",name:"Chamarra de Pana con Forro Borrega",color:"Café",h:853},
-  {f:"franela-con-borrega-cuadros",name:"Chamarra de Franela con Borrega",color:"Cuadros café",h:700},
+  {f:"franela-con-borrega-cuadros",name:"Chamarra de Franela con Borrega",h:700},
   {f:"impermeable-verde-olivo",name:"Chamarra Impermeable",color:"Verde olivo",h:700},
   {f:"camisa-franela-ligera",name:"Camisa de Franela Ligera",h:800},
   {f:"neopreno-negra",name:"Chamarra de Neopreno",h:700},
   {f:"pana-borrega-negra",name:"Chamarra de Pana con Forro Borrega",color:"Negro",h:853}];
+// Foto con modelo de una prenda (primero la de su color; si no hay, la general de la prenda).
+const lookOf=(name,color)=>LOOKS.find(l=>l.name===name&&l.color===color)||LOOKS.find(l=>l.name===name&&!l.color)||(color===undefined?LOOKS.find(l=>l.name===name):null);
+const lookPic=(l,alt)=>`<img class="lk" src="lookbook/${l.f}.webp" alt="${esc(alt)}" loading="lazy" width="640" height="${l.h}">`;
 function render(){
   const all=groups(),st=C.settings,pr=promo(),sl=sale(),n=U.bag.reduce((a,b)=>a+b.qty,0);
   const seasons=[...new Set(all.map(m=>m.season).filter(Boolean))];
@@ -365,7 +373,7 @@ function render(){
       return `<a class="cat" href="#coleccion" data-act="cat" data-k="${esc(c)}"><span class="cat-ph">${src?`<img data-cut src="${esc(src)}" alt="" loading="lazy">`:MTN}</span><span class="cat-t"><b>${esc(c)}</b><span>${esc(CAT_SUB[norm(c)]||"Ver colección")}</span></span></a>`}).join("")}</div></section>`:""}
     <section class="claro" id="coleccion"><svg class="luces" aria-hidden="true" preserveAspectRatio="none"><defs><pattern id="serie" width="96" height="56" patternUnits="userSpaceOnUse"><path class="cable" d="M0 6Q24 30 48 6T96 6"/><g><rect x="10" y="12" width="3" height="5" class="cable"/><ellipse class="r" cx="11.5" cy="24" rx="5" ry="8"/></g><g><rect x="46.5" y="6" width="3" height="5" class="cable"/><ellipse class="o" cx="48" cy="18" rx="5" ry="8"/></g><g><rect x="82" y="12" width="3" height="5" class="cable"/><ellipse class="v" cx="83.5" cy="24" rx="5" ry="8"/></g></pattern></defs><rect width="100%" height="56" fill="url(#serie)"/></svg><div class="wrap"><div class="sect-top"><div><h2 class="sect-h">${esc(U.cat||"Colección "+featured)}</h2><p class="navidad">Regala abrigo esta Navidad.</p></div>
       ${seasons.length>1||U.cat?`<div class="filters">${seasons.length>1?`<button class="chip" data-act="season" data-k="" aria-pressed="${!U.season}">Todas</button>${seasons.map(s=>`<button class="chip" data-act="season" data-k="${esc(s)}" aria-pressed="${U.season===s}">${esc(s)}</button>`).join("")}`:""}${U.cat?`<button class="chip" data-act="cat" data-k="">Quitar filtro: ${esc(U.cat)}</button>`:""}</div>`:""}</div>
-      ${list.length?`<div class="grid">${list.map(m=>`<button class="card" id="p-${esc(m.colors[0].sizes[0].id)}" data-act="open" data-k="${m.key}"><div class="ph">${pic(m)}</div>${m.stock<=0?'<span class="flag">Pregunta disponibilidad</span>':m.stock<=2?'<span class="flag">Últimas piezas</span>':""}
+      ${list.length?`<div class="grid">${list.map(m=>`<button class="card" id="p-${esc(m.colors[0].sizes[0].id)}" data-act="open" data-k="${m.key}"><div class="ph">${(L=>L?lookPic(L,m.name):pic(m))(lookOf(m.name))}</div>${m.stock<=0?'<span class="flag">Pregunta disponibilidad</span>':m.stock<=2?'<span class="flag">Últimas piezas</span>':""}
         <div class="info"><span class="n">${esc(m.name)}</span><span class="k">${m.colors.length>1?m.colors.length+" colores":esc(m.colors[0].color||"")}</span><span class="p">${money(m.price)}</span>${m.colors.length>1?`<span class="dots">${m.colors.map(x=>`<i style="background:${COLORS[norm(x.color)]||"var(--color-ink-3)"}" title="${esc(x.color)}"></i>`).join("")}</span>`:""}</div></button>`).join("")}</div>`
         :`<div class="empty">${C.items.length?"No hay piezas que coincidan.":"La colección llega muy pronto."}</div>`}</div></section>
     <section class="wrap sect about" id="nosotros"><h2 class="sect-h">Nosotros</h2>
@@ -423,11 +431,11 @@ const CUT=new Map();
 // En la banda clara del catálogo los letreros de la foto se quedan oscuros; sobre el azul se aclaran.
 function recortar(){document.querySelectorAll("img[data-cut]:not(.ok)").forEach(el=>{const src=el.getAttribute("src");
   if(src.startsWith("blob:"))return el.classList.add("ok");
-  const cl=!!el.closest(".claro"),key=src+(cl?"|c":"");el.dataset.src=src;
+  const cl=!!el.closest(".claro,.sheet"),key=src+(cl?"|c":"");el.dataset.src=src;
   if(CUT.has(key)){const u=CUT.get(key);if(u===null)return;if(u){el.src=u}el.classList.add("ok");return}
   CUT.set(key,null);
   const im=new Image();im.src=src;im.decode().then(()=>new Promise(r=>quitarFondo(im,900,cl).toBlob(r,"image/png"))).then(b=>{const u=URL.createObjectURL(b);CUT.set(key,u);
-    document.querySelectorAll("img[data-cut]:not(.ok)").forEach(x=>{if(x.dataset.src===src&&!!x.closest(".claro")===cl){x.src=u;x.classList.add("ok")}})}).catch(()=>{CUT.set(key,"");el.classList.add("ok")})})}
+    document.querySelectorAll("img[data-cut]:not(.ok)").forEach(x=>{if(x.dataset.src===src&&!!x.closest(".claro,.sheet")===cl){x.src=u;x.classList.add("ok")}})}).catch(()=>{CUT.set(key,"");el.classList.add("ok")})})}
 function sheetHTML(all){
   const m=U.open&&all.find(x=>x.key===U.open);if(!m)return "";
   const col=colorOf(m),sel=col.sizes.find(s=>s.id===U.size),it=sel&&C.items.find(i=>i.id===sel.id),specs=specsOf(m.desc);
@@ -436,7 +444,7 @@ function sheetHTML(all){
   const tallas=picks.length?", "+picks.map(s=>`${U.qs[s.id]} talla ${s.size}`).join(", "):sel?", talla "+sel.size:"";
   const ask=wa(`Hola ${C.settings.name} 👋 Me interesa: ${m.name}${col.color?" ("+col.color+")":""}${tallas}. ¿Está disponible?`);
   return `<div class="shade" data-act="close"></div><aside class="sheet" role="dialog" aria-modal="true" aria-label="${esc(m.name)}"><button class="x" data-act="close">Cerrar</button>
-    <div class="ph">${pic({photo:col.photo||m.photo,name:m.name,color:col.color})}</div>
+    ${(L=>L?`<div class="gal" aria-label="Fotos"><div class="ph look-ph">${lookPic(L,m.name+" puesta")}</div><div class="ph">${pic({photo:col.photo||m.photo,name:m.name,color:col.color})}</div></div><button class="link gal-tip" onclick="const g=this.previousElementSibling;g.scrollBy({left:g.scrollLeft?-9999:9999,behavior:'smooth'})">Ver la prenda sola / puesta</button>`:`<div class="ph">${pic({photo:col.photo||m.photo,name:m.name,color:col.color})}</div>`)(lookOf(m.name,col.color))}
     <div class="stack"><div class="k">${esc(m.season||"")}</div><h2>${esc(m.name)}</h2><div class="price">${money(it?it.price:m.price)}</div></div>
     ${m.colors.length>1||col.color?`<div class="stack"><div class="k">Color: ${esc(col.color||"")}</div><div class="sizes">${m.colors.map(c=>`<button class="size" data-act="color" data-k="${esc(c.color)}" aria-pressed="${c===col}" ><i style="background:${COLORS[norm(c.color)]||"var(--color-ink-3)"}"></i>${esc(c.color)}</button>`).join("")}</div></div>`:""}
     ${col.stock>0?`<div class="stack"><div class="k">¿Cuántas de cada talla?</div><div class="qgrid">${col.sizes.map(s=>{const q=U.qs[s.id]||0,max=s.stock>=3?20:s.stock;
