@@ -126,9 +126,10 @@ html{background:var(--color-ground)}
 .sect{padding-block:var(--s9) 0}
 .sect-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:var(--s4);margin-bottom:var(--s6)}
 .sect-h{font-size:var(--t-xl);letter-spacing:-.02em}
-.looks{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,300px);gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--s3);scrollbar-width:thin}
+.looks{display:flex;align-items:flex-start;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--s3);scrollbar-width:thin}
 .look{scroll-snap-align:start;padding:0;border:0;background:none;cursor:pointer;border-radius:var(--radius);overflow:hidden;align-self:start}
-.look img{display:block;width:100%;height:auto;transition:transform var(--dur) var(--ease)}
+.look{flex:none}
+.look img{display:block;height:clamp(300px,52vh,440px);width:auto;transition:transform var(--dur) var(--ease)}
 .look:hover img,.look:focus-visible img{transform:scale(1.02)}
 .look-tip{font-size:var(--t-sm);color:var(--color-ink-3)}
 .cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--gap)}
@@ -373,7 +374,7 @@ function render(){
       return `<a class="cat" href="#coleccion" data-act="cat" data-k="${esc(c)}"><span class="cat-ph">${src?`<img data-cut src="${esc(src)}" alt="" loading="lazy">`:MTN}</span><span class="cat-t"><b>${esc(c)}</b><span>${esc(CAT_SUB[norm(c)]||"Ver colección")}</span></span></a>`}).join("")}</div></section>`:""}
     <section class="claro" id="coleccion"><svg class="luces" aria-hidden="true" preserveAspectRatio="none"><defs><pattern id="serie" width="96" height="56" patternUnits="userSpaceOnUse"><path class="cable" d="M0 6Q24 30 48 6T96 6"/><g><rect x="10" y="12" width="3" height="5" class="cable"/><ellipse class="r" cx="11.5" cy="24" rx="5" ry="8"/></g><g><rect x="46.5" y="6" width="3" height="5" class="cable"/><ellipse class="o" cx="48" cy="18" rx="5" ry="8"/></g><g><rect x="82" y="12" width="3" height="5" class="cable"/><ellipse class="v" cx="83.5" cy="24" rx="5" ry="8"/></g></pattern></defs><rect width="100%" height="56" fill="url(#serie)"/></svg><div class="wrap"><div class="sect-top"><div><h2 class="sect-h">${esc(U.cat||"Colección "+featured)}</h2><p class="navidad">Regala abrigo esta Navidad.</p></div>
       ${seasons.length>1||U.cat?`<div class="filters">${seasons.length>1?`<button class="chip" data-act="season" data-k="" aria-pressed="${!U.season}">Todas</button>${seasons.map(s=>`<button class="chip" data-act="season" data-k="${esc(s)}" aria-pressed="${U.season===s}">${esc(s)}</button>`).join("")}`:""}${U.cat?`<button class="chip" data-act="cat" data-k="">Quitar filtro: ${esc(U.cat)}</button>`:""}</div>`:""}</div>
-      ${list.length?`<div class="grid">${list.map(m=>`<button class="card" id="p-${esc(m.colors[0].sizes[0].id)}" data-act="open" data-k="${m.key}"><div class="ph">${(L=>L?lookPic(L,m.name):pic(m))(lookOf(m.name))}</div>${m.stock<=0?'<span class="flag">Pregunta disponibilidad</span>':m.stock<=2?'<span class="flag">Últimas piezas</span>':""}
+      ${list.length?`<div class="grid">${list.map(m=>`<button class="card" id="p-${esc(m.colors[0].sizes[0].id)}" data-act="open" data-k="${m.key}"><div class="ph">${pic(m)}</div>${m.stock<=0?'<span class="flag">Pregunta disponibilidad</span>':m.stock<=2?'<span class="flag">Últimas piezas</span>':""}
         <div class="info"><span class="n">${esc(m.name)}</span><span class="k">${m.colors.length>1?m.colors.length+" colores":esc(m.colors[0].color||"")}</span><span class="p">${money(m.price)}</span>${m.colors.length>1?`<span class="dots">${m.colors.map(x=>`<i style="background:${COLORS[norm(x.color)]||"var(--color-ink-3)"}" title="${esc(x.color)}"></i>`).join("")}</span>`:""}</div></button>`).join("")}</div>`
         :`<div class="empty">${C.items.length?"No hay piezas que coincidan.":"La colección llega muy pronto."}</div>`}</div></section>
     <section class="wrap sect about" id="nosotros"><h2 class="sect-h">Nosotros</h2>
