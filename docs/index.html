@@ -331,7 +331,19 @@ const LOOKS=[
   {f:"impermeable-verde-olivo",name:"Chamarra Impermeable",color:"Verde olivo",h:700},
   {f:"camisa-franela-ligera",name:"Camisa de Franela Ligera",h:800},
   {f:"neopreno-negra",name:"Chamarra de Neopreno",h:700},
-  {f:"pana-borrega-negra",name:"Chamarra de Pana con Forro Borrega",color:"Negro",h:853}];
+  {f:"pana-borrega-negra",name:"Chamarra de Pana con Forro Borrega",color:"Negro",h:853},
+  {f:"acolchada-negro",name:"Chamarra Acolchada",h:800},
+  {f:"bomber-cafe",name:"Chamarra Bomber",color:"Café",h:800},
+  {f:"bomber-negro",name:"Chamarra Bomber",color:"Negro",h:800},
+  {f:"impermeable-negro",name:"Chamarra Impermeable",color:"Negro",h:800},
+  {f:"tipo-camisa-cafe",name:"Chamarra Tipo Camisa",color:"Café",h:800},
+  {f:"tipo-camisa-negro",name:"Chamarra Tipo Camisa",color:"Negro",h:800},
+  {f:"franela-ligera-tipo-camisa-negro",name:"Chamarra de Franela Ligera Tipo Camisa",h:800}];
+// Fotos de catálogo con modelo y sin textos (lookbook/catalogo/), por prenda y color.
+const CATF={"Chamarra Acolchada|Negro":"acolchada-negro","Chamarra Bomber|Café":"bomber-cafe","Chamarra Bomber|Negro":"bomber-negro",
+  "Chamarra Impermeable|Negro":"impermeable-negro","Chamarra Tipo Camisa|Café":"tipo-camisa-cafe","Chamarra Tipo Camisa|Negro":"tipo-camisa-negro",
+  "Chamarra de Franela Ligera Tipo Camisa|Negro":"franela-ligera-tipo-camisa-negro"};
+const catPic=(f,alt)=>`<img class="lk" src="lookbook/catalogo/${f}.webp" alt="${esc(alt)}" loading="lazy" width="720" height="900">`;
 // Foto con modelo de una prenda (primero la de su color; si no hay, la general de la prenda).
 const lookOf=(name,color)=>LOOKS.find(l=>l.name===name&&l.color===color)||LOOKS.find(l=>l.name===name&&!l.color)||(color===undefined?LOOKS.find(l=>l.name===name):null);
 const lookPic=(l,alt)=>`<img class="lk" src="lookbook/${l.f}.webp" alt="${esc(alt)}" loading="lazy" width="640" height="${l.h}">`;
@@ -374,7 +386,7 @@ function render(){
       return `<a class="cat" href="#coleccion" data-act="cat" data-k="${esc(c)}"><span class="cat-ph">${src?`<img data-cut src="${esc(src)}" alt="" loading="lazy">`:MTN}</span><span class="cat-t"><b>${esc(c)}</b><span>${esc(CAT_SUB[norm(c)]||"Ver colección")}</span></span></a>`}).join("")}</div></section>`:""}
     <section class="claro" id="coleccion"><svg class="luces" aria-hidden="true" preserveAspectRatio="none"><defs><pattern id="serie" width="96" height="56" patternUnits="userSpaceOnUse"><path class="cable" d="M0 6Q24 30 48 6T96 6"/><g><rect x="10" y="12" width="3" height="5" class="cable"/><ellipse class="r" cx="11.5" cy="24" rx="5" ry="8"/></g><g><rect x="46.5" y="6" width="3" height="5" class="cable"/><ellipse class="o" cx="48" cy="18" rx="5" ry="8"/></g><g><rect x="82" y="12" width="3" height="5" class="cable"/><ellipse class="v" cx="83.5" cy="24" rx="5" ry="8"/></g></pattern></defs><rect width="100%" height="56" fill="url(#serie)"/></svg><div class="wrap"><div class="sect-top"><div><h2 class="sect-h">${esc(U.cat||"Colección "+featured)}</h2><p class="navidad">Regala abrigo esta Navidad.</p></div>
       ${seasons.length>1||U.cat?`<div class="filters">${seasons.length>1?`<button class="chip" data-act="season" data-k="" aria-pressed="${!U.season}">Todas</button>${seasons.map(s=>`<button class="chip" data-act="season" data-k="${esc(s)}" aria-pressed="${U.season===s}">${esc(s)}</button>`).join("")}`:""}${U.cat?`<button class="chip" data-act="cat" data-k="">Quitar filtro: ${esc(U.cat)}</button>`:""}</div>`:""}</div>
-      ${list.length?`<div class="grid">${list.map(m=>`<button class="card" id="p-${esc(m.colors[0].sizes[0].id)}" data-act="open" data-k="${m.key}"><div class="ph">${pic(m)}</div>${m.stock<=0?'<span class="flag">Pregunta disponibilidad</span>':m.stock<=2?'<span class="flag">Últimas piezas</span>':""}
+      ${list.length?`<div class="grid">${list.map(m=>`<button class="card" id="p-${esc(m.colors[0].sizes[0].id)}" data-act="open" data-k="${m.key}"><div class="ph">${(f=>f?catPic(f,m.name):pic(m))(m.colors.map(c=>CATF[m.name+"|"+c.color]).find(Boolean))}</div>${m.stock<=0?'<span class="flag">Pregunta disponibilidad</span>':m.stock<=2?'<span class="flag">Últimas piezas</span>':""}
         <div class="info"><span class="n">${esc(m.name)}</span><span class="k">${m.colors.length>1?m.colors.length+" colores":esc(m.colors[0].color||"")}</span><span class="p">${money(m.price)}</span>${m.colors.length>1?`<span class="dots">${m.colors.map(x=>`<i style="background:${COLORS[norm(x.color)]||"var(--color-ink-3)"}" title="${esc(x.color)}"></i>`).join("")}</span>`:""}</div></button>`).join("")}</div>`
         :`<div class="empty">${C.items.length?"No hay piezas que coincidan.":"La colección llega muy pronto."}</div>`}</div></section>
     <section class="wrap sect about" id="nosotros"><h2 class="sect-h">Nosotros</h2>
@@ -445,7 +457,9 @@ function sheetHTML(all){
   const tallas=picks.length?", "+picks.map(s=>`${U.qs[s.id]} talla ${s.size}`).join(", "):sel?", talla "+sel.size:"";
   const ask=wa(`Hola ${C.settings.name} 👋 Me interesa: ${m.name}${col.color?" ("+col.color+")":""}${tallas}. ¿Está disponible?`);
   return `<div class="shade" data-act="close"></div><aside class="sheet" role="dialog" aria-modal="true" aria-label="${esc(m.name)}"><button class="x" data-act="close">Cerrar</button>
-    ${(L=>L?`<div class="gal" aria-label="Fotos"><div class="ph look-ph">${lookPic(L,m.name+" puesta")}</div><div class="ph">${pic({photo:col.photo||m.photo,name:m.name,color:col.color})}</div></div><button class="link gal-tip" data-act="gal">Ver la prenda sola / puesta</button>`:`<div class="ph">${pic({photo:col.photo||m.photo,name:m.name,color:col.color})}</div>`)(lookOf(m.name,col.color))}
+    ${(()=>{const prod=`<div class="ph">${pic({photo:col.photo||m.photo,name:m.name,color:col.color})}</div>`,cf=CATF[m.name+"|"+col.color],L=lookOf(m.name,col.color);
+      const sl=[cf&&`<div class="ph look-ph">${catPic(cf,m.name+" puesta")}</div>`,L&&`<div class="ph look-ph">${lookPic(L,m.name+" puesta")}</div>`,prod].filter(Boolean);
+      return sl.length>1?`<div class="gal" aria-label="Fotos">${sl.join("")}</div><button class="link gal-tip" data-act="gal">Ver otra foto (${sl.length})</button>`:prod})()}
     <div class="stack"><div class="k">${esc(m.season||"")}</div><h2>${esc(m.name)}</h2><div class="price">${money(it?it.price:m.price)}</div></div>
     ${m.colors.length>1||col.color?`<div class="stack"><div class="k">Color: ${esc(col.color||"")}</div><div class="sizes">${m.colors.map(c=>`<button class="size" data-act="color" data-k="${esc(c.color)}" aria-pressed="${c===col}" ><i style="background:${COLORS[norm(c.color)]||"var(--color-ink-3)"}"></i>${esc(c.color)}</button>`).join("")}</div></div>`:""}
     ${col.stock>0?`<div class="stack"><div class="k">¿Cuántas de cada talla?</div><div class="qgrid">${col.sizes.map(s=>{const q=U.qs[s.id]||0,max=s.stock>=3?20:s.stock;
@@ -504,7 +518,7 @@ function privHTML(){
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,k=b.dataset.k;
   if(b.tagName==="A"&&b.getAttribute("href")==="#")e.preventDefault();
-  if(a==="gal"){const g=b.previousElementSibling;g.scrollTo({left:g.scrollLeft>8?0:g.scrollWidth});return}
+  if(a==="gal"){const g=b.previousElementSibling,c=[...g.children],i=c.findIndex(x=>x.offsetLeft-c[0].offsetLeft>=g.scrollLeft-4),n=c[(i+1)%c.length];g.scrollTo({left:n.offsetLeft-c[0].offsetLeft});return}
   if(a==="cat"){U.cat=k;U.season=""}
   else if(a==="season"){U.season=k}
   else if(a==="open"){U.open=k;U.size=null;U.qs={};const m=groups().find(x=>x.key===k);if(m){U.color=(m.colors.find(c=>c.color===b.dataset.c)||m.colors[0]).color;const ok=m.colors[0].sizes.filter(s=>s.stock>0);if(ok.length===1)U.size=ok[0].id}}
