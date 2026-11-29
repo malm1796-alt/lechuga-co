@@ -28,7 +28,7 @@
 Características visibles en las fotos (se pueden usar): acolchada con capucha integrada y cierre frontal; pana con cuello y forro de borrega, botones metálicos, bolsillos con solapa; impermeable con capucha afelpada y forro acolchado; franela con borrega por dentro.
 
 ## Promociones vigentes (confirmadas)
-- Buen Fin: 10% en toda la tienda, compra mínima $500, del 10 al 30 de noviembre de 2026. Se aplica solo.
+- Buen Fin: 10% en toda la tienda, compra mínima $1,000 (corregido por la familia el 28 nov 2026; antes decía $500), del 10 al 30 de noviembre de 2026. Se aplica solo.
 - Primera compra de cliente registrado: 10% desde $1,000, hasta el 30 de noviembre. No se acumula con Buen Fin (se usa el mayor).
 - Después del 30 de noviembre NO hay promoción confirmada: cualquier promo navideña va marcada [por confirmar con Alonso].
 
