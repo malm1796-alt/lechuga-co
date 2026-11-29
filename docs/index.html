@@ -61,6 +61,10 @@ p{margin:0}
 /* aviso y encabezado */
 .bar{background:var(--color-head);color:var(--color-ink-2);font-size:var(--t-xs);text-align:center;padding:var(--s2) var(--s4)}
 .bar b{color:var(--color-gold);font-weight:500}
+.bar{display:flex;align-items:center;justify-content:center;gap:var(--s2)}
+.bar img{height:22px;width:auto;flex:none}
+.bar.hot{background:var(--color-holly);color:#fff}
+.bar.hot b{color:#fff;font-weight:600}
 header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:var(--color-head);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);border-bottom:1px solid var(--color-rule)}
 .top{display:flex;align-items:center;gap:var(--s5);padding-block:var(--s4)}
 .brand{display:flex;align-items:center;gap:var(--s3);text-decoration:none;flex:none;font-size:var(--t-lg);font-weight:500;letter-spacing:0}
@@ -362,12 +366,11 @@ function render(){
   // Fotos con modelo (lookbook): solo de prendas que siguen en el catálogo.
   const looks=LOOKS.map(l=>({...l,m:all.find(m=>m.name===l.name)})).filter(l=>l.m);
   const order=(st.categories||[]);cats.sort((a,b)=>(order.indexOf(a)+1||99)-(order.indexOf(b)+1||99));
-  const bar=sl&&sl.now?`<b>${esc(sl.title)}:</b> ${sl.percent}% en toda la tienda hasta el ${fdate(sl.end)}.`:sl&&sl.soon?`<b>Muy pronto, ${esc(sl.title)}:</b> ${sl.percent}% en toda la tienda del ${fdate(sl.start)} al ${fdate(sl.end)}.`:pr?`<b>${esc(pr.title)}:</b> ${pr.percent}% en tu primera compra al registrarte.`:esc(st.tagline||"");
-  let h=`${bar?`<div class="bar">${bar}</div>`:""}
-  <header class="site"><div class="wrap top"><a class="brand" href="#inicio">${MTN}<span>Lechuga &amp; Co.</span></a>
+  const bar=sl&&sl.now?`<b>${esc(sl.title)}:</b> ${sl.percent}% en toda la tienda${sl.minimum?` en compras desde $${Number(sl.minimum).toLocaleString("es-MX")}`:""}, hasta el ${fdate(sl.end)}.`:sl&&sl.soon?`<b>Muy pronto, ${esc(sl.title)}:</b> ${sl.percent}% en toda la tienda del ${fdate(sl.start)} al ${fdate(sl.end)}.`:pr?`<b>${esc(pr.title)}:</b> ${pr.percent}% en tu primera compra al registrarte.`:esc(st.tagline||"");
+  let h=`<header class="site">${bar?`<div class="bar${sl?" hot":""}">${sl?'<img src="marca/buen-fin.png" alt="Buen Fin" width="26" height="24">':""}<span>${bar}</span></div>`:""}<div class="wrap top"><a class="brand" href="#inicio">${MTN}<span>Lechuga &amp; Co.</span></a>
     <label class="search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Buscar chamarras, sudaderas…" value="${esc(U.q)}" aria-label="Buscar productos"></label>
     <button class="bagbtn" data-act="bag" aria-label="Cesta, ${n} piezas">Cesta <span class="n">${n}</span></button></div>
-    <nav class="main wrap" aria-label="Secciones"><a href="#coleccion" data-act="cat" data-k="" ${!U.cat?'aria-current="page"':""}>Colección ${esc(featured.replace(/\s*\d{4}$/,""))}</a>${cats.map(c=>`<a href="#coleccion" data-act="cat" data-k="${esc(c)}" ${U.cat===c?'aria-current="page"':""}>${esc(c)}</a>`).join("")}${sl||pr?'<a href="#promocion">Promociones</a>':""}<a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></nav></header>
+    <nav class="main wrap" aria-label="Secciones"><a href="#coleccion" data-act="cat" data-k="" ${!U.cat?'aria-current="page"':""}>Colección ${esc(featured.replace(/\s*\d{4}$/,""))}</a>${cats.map(c=>`<a href="#coleccion" data-act="cat" data-k="${esc(c)}" ${U.cat===c?'aria-current="page"':""}>${esc(c)}</a>`).join("")}${!sl&&pr?'<a href="#promocion">Promociones</a>':""}<a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></nav></header>
   <section class="hero" id="inicio"><img class="hero-img" src="marca/portada-invierno.webp" alt="Hombre con chamarra de invierno frente a montañas nevadas" fetchpriority="high">
     <div class="wrap hero-copy"><h1>El frío, con estilo</h1>
     <p>Chamarras, sudaderas, camisas de franela y chalecos. Colección ${esc(featured)}.</p>
@@ -378,10 +381,7 @@ function render(){
       <li>${icon("shield",28)}<b>Calidad garantizada</b><span>Prendas de alta durabilidad</span></li>
       <li>${icon("medal",28)}<b>Desde 1990</b><span>American Clothing</span></li>
       <li>${icon("chat",28)}<b>Atención personalizada</b><span>Contáctanos por WhatsApp</span>${st.phone?`<a class="wa-link" href="${esc(wa(`Hola ${st.name} 👋 Tengo una pregunta.`))}" target="_blank" rel="noopener">Escribir por WhatsApp</a>`:""}</li></ul>
-    ${sl?`<section class="wrap sale" id="promocion"><figure class="sale-ph"><img src="marca/buen-fin.png" alt="Logo de El Buen Fin" width="434" height="395" onerror="this.parentNode.parentNode.classList.add('solo');this.parentNode.remove()"></figure><div class="sale-txt">
-      <h2>${sl.soon?"Muy pronto: ":""}${esc(sl.title)}, ${sl.percent}% en toda la tienda</h2><p>${sl.now?"Aprovecha: el descuento se aplica solo.":"Aparta desde ya lo que te guste."}</p>
-      <ul><li>Para todos los clientes.</li><li>Del ${fdate(sl.start)} al ${fdate(sl.end)}.</li><li>${sl.minimum?`Compra mínima de ${money(sl.minimum)} MXN.`:"Sin compra mínima."}</li></ul>
-      <a class="link" href="#coleccion">Ver colección</a></div></section>`:pr?`<section class="wrap sale" id="promocion"><div class="sale-txt">
+    ${!sl&&pr?`<section class="wrap sale" id="promocion"><div class="sale-txt">
       <h2>${esc(pr.title)}, ${pr.percent}% en tu primera compra</h2><p>Prepárate para la temporada de frío.</p>
       <ul><li>Al registrarte como cliente.</li><li>Compra mínima de ${money(pr.minimum)} MXN.</li>${pr.end?`<li>Válido hasta el ${fdate(pr.end)}.</li>`:""}</ul>
       <button class="link" data-act="reg">${U.firstBuy?"Ya estás registrado":"Registrarme ahora"}</button></div></section>`:""}
@@ -406,7 +406,7 @@ function render(){
       <div><h3>Dónde estamos</h3><span class="note">${esc(st.city||"México")}. Envío a domicilio en la ciudad de Chihuahua.</span></div></div></section>
   </main>
   <footer><div class="wrap foot"><div><a class="brand" href="#inicio">${MTN}<span>Lechuga &amp; Co.</span></a><p style="margin-top:var(--s4)">Ropa y básicos de temporada desde 1990.<br>${esc(st.city||"")}</p></div>
-    <div><h3>Explora</h3><nav aria-label="Explora"><a href="#coleccion">Colección ${esc(featured)}</a>${sl||pr?'<a href="#promocion">Promociones</a>':""}<a href="#nosotros">Nosotros</a></nav></div>
+    <div><h3>Explora</h3><nav aria-label="Explora"><a href="#coleccion">Colección ${esc(featured)}</a>${!sl&&pr?'<a href="#promocion">Promociones</a>':""}<a href="#nosotros">Nosotros</a></nav></div>
     <div><h3>Atención</h3><nav aria-label="Atención">${st.phone?`<a href="${esc(wa("Hola 👋"))}" target="_blank" rel="noopener">WhatsApp</a>`:""}<a href="#" data-act="reg">Registro de clientes</a><a href="#" data-act="priv">Aviso de privacidad</a></nav></div></div>
     <div class="wrap legal">© ${new Date().getFullYear()} Lechuga &amp; Co.${C.publishedAt?` Catálogo actualizado el ${new Date(C.publishedAt).toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric"})}. Existencias sujetas a disponibilidad.`:""}</div></footer>`;
   h+=sheetHTML(all)+bagHTML()+regHTML()+privHTML();
