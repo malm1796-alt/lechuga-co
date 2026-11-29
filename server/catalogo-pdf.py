@@ -34,8 +34,8 @@ names = [n for n in ORDER if n in models] + [n for n in models if n not in ORDER
 # Fotos de color que no tienen versión de catálogo (recortadas de los círculos del diseño).
 THUMB = {"Chamarra Cascada Retro|Cuadros café": "cascada-retro-cafe", "Chamarra Cascada Retro|Cuadros azul": "cascada-retro-azul"}
 
-# Diseño completo (prenda de cuello a cintura, con su modelo) por prenda y color: data/publicidad/biblioteca/.
-LIB = ROOT / "data" / "publicidad" / "biblioteca"
+# Foto completa de la prenda con su modelo, sin textos, por prenda y color.
+LIB = ROOT / "data" / "publicidad" / "limpias"  # sin textos, precios ni logos (limpiadas con LaMa)
 DESIGN = {"Chamarra Parka con Capucha|Negro": "parka-capucha-negro", "Chamarra Impermeable|Verde olivo": "impermeable-verde-olivo",
           "Chamarra Impermeable|Negro": "impermeable-negro", "Chamarra Cascada Retro|Cuadros gris": "cascada-retro-gris",
           "Chamarra de Pana con Forro Borrega|Café": "pana-borrega-cafe-navidad", "Chamarra de Pana con Forro Borrega|Negro": "pana-borrega-negra",
@@ -163,7 +163,7 @@ header span,footer span{font-size:8pt;letter-spacing:.14em;text-transform:upperc
 .card{flex:1;display:grid;grid-template-columns:88mm 1fr;gap:8mm;padding:6mm 0;border-bottom:.3mm solid var(--rule);min-height:0}
 .card:last-of-type{border-bottom:0}
 .ph{align-self:start;border-radius:2mm;overflow:hidden;background:#fff;box-shadow:0 1.5mm 4mm rgb(20 32 43/.18)}
-.ph img{display:block;width:100%;height:auto;max-height:122mm;object-fit:cover;object-position:50% 100%}
+.ph img{display:block;width:100%;height:auto;max-height:122mm;object-fit:cover;object-position:50% 50%}
 .info{display:flex;flex-direction:column;min-width:0}
 .kick{font-size:7.5pt;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dk);font-weight:600}
 h2{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:23pt;line-height:1.02;margin:1.5mm 0 1mm}
@@ -177,7 +177,7 @@ h2{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:
 .cols{display:flex;gap:2.5mm;flex-wrap:wrap}
 .col{display:flex;flex-direction:column;gap:1mm;font-size:8pt}
 .cols.many .col{width:21mm}
-.col img{width:21mm;height:21mm;object-fit:cover;object-position:50% 58%;border-radius:1.2mm;background:#fff;border:.3mm solid var(--rule)}
+.col img{width:21mm;height:21mm;object-fit:cover;object-position:50% 45%;border-radius:1.2mm;background:#fff;border:.3mm solid var(--rule)}
 .col span{display:flex;align-items:center;gap:1.4mm;line-height:1.15}
 .col i{width:3mm;height:3mm;border-radius:50%;flex:none;border:.3mm solid rgb(0 0 0/.25)}
 ul{list-style:none;margin-top:3.5mm;font-size:8.6pt;line-height:1.38;color:var(--ink)}
