@@ -512,7 +512,7 @@ const tkWrap=t=>{const o=[];let c="";tkPlain(t).split(" ").forEach(w=>{if(c&&(c+
 const tkCenter=t=>{t=tkPlain(t);return " ".repeat(Math.max(0,Math.floor((TK_W-t.length)/2)))+t};
 function ticketPrint(s){
   const st=S.settings,sep="-".repeat(TK_W),L=[];
-  L.push(tkCenter(st.name||"Lechuga & Co."));if(st.phone)L.push(tkCenter("WhatsApp "+st.phone));
+  L.push(tkCenter(st.name||"Lechuga & Co."));L.push(tkCenter("El Pasito, Pasillo 2A, Local 5"),tkCenter("Juarez y 27, Chihuahua, Chih."));if(st.phone)L.push(tkCenter("WhatsApp "+st.phone));
   L.push(sep,tkLine("Ticket "+folio(s.ts),fdate(s.ts,{day:"2-digit",month:"2-digit",year:"numeric"})),tkLine("Hora",ftime(s.ts)),sep);
   (s.items||[]).forEach(i=>{L.push(...tkWrap(i.name));L.push(tkLine("  "+(i.size?"Talla "+i.size+" ":"")+i.qty+" x "+money(i.price).replace(".00",""),money(i.qty*i.price)))});
   L.push(sep);
