@@ -273,6 +273,12 @@ code.url{font-family:var(--f-mono);font-size:.82rem;background:var(--sunk);paddi
   .picker{position:fixed;left:0;right:0;bottom:0;z-index:12;border-radius:16px 16px 0 0;max-height:72vh;overflow:auto;box-shadow:0 -10px 30px rgba(16,25,35,.25);padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
   .cartbar{display:flex!important}}
 .cartbar{display:none;position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:11;justify-content:center;padding:15px;font-size:1rem;border-radius:12px;box-shadow:0 8px 24px rgba(16,25,35,.3)}
+/* Ticket impreso (impresora térmica de 58 mm) */
+#print-ticket{display:none}
+@media print{@page{margin:0}
+  body>*:not(#print-ticket){display:none!important}
+  #print-ticket{display:block!important;width:48mm;margin:0 auto;padding:2mm 0 6mm;font:2.45mm/1.35 "Courier New",monospace;color:#000;white-space:pre;overflow:hidden}
+  #print-ticket b{font-size:2.9mm}}
 </style>
 </head>
 <body>
@@ -288,6 +294,7 @@ code.url{font-family:var(--f-mono);font-size:.82rem;background:var(--sunk);paddi
 <div class="wrap"><main id="main"><div class="empty">Cargando la tienda…</div></main></div>
 <div id="editor" class="ed" hidden></div>
 <div id="toast" class="toast" hidden></div>
+<div id="print-ticket"></div>
 <div id="overlay" class="overlay" hidden></div>
 <script>
 const TABS=[["hoy","Hoy"],["vender","Punto de venta"],["catalogo","Catálogo"],["clientes","Clientes"],["movs","Gastos y compras"],["tablero","Tablero"],["reportes","Estados financieros"],["conexiones","Conexiones"],["publicidad","Publicidad"],["marca","Marca"],["ajustes","Ajustes"]];
@@ -497,6 +504,36 @@ function ticketText(s){
   t+=`\n*Total: ${money(s.total)}*\nPago: ${s.method}\n\n¡Gracias por tu compra${s.customer?", "+s.customer:""}! 🧥`;
   return t;
 }
+// Ticket para la impresora térmica de 58 mm (32 letras por renglón).
+const TK_W=32;
+const tkPlain=t=>String(t).replace(/[  ]/g," ").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[¡¿]/g,"").replace(/[^\x20-\x7E\n]/g,"");
+const tkLine=(l,r)=>{l=tkPlain(l);r=tkPlain(r);const sp=TK_W-l.length-r.length;return sp>=1?l+" ".repeat(sp)+r:l.slice(0,TK_W)+"\n"+" ".repeat(Math.max(0,TK_W-r.length))+r};
+const tkWrap=t=>{const o=[];let c="";tkPlain(t).split(" ").forEach(w=>{if(c&&(c+" "+w).length>TK_W){o.push(c);c=w}else c=c?c+" "+w:w});if(c)o.push(c);return o};
+const tkCenter=t=>{t=tkPlain(t);return " ".repeat(Math.max(0,Math.floor((TK_W-t.length)/2)))+t};
+function ticketPrint(s){
+  const st=S.settings,sep="-".repeat(TK_W),L=[];
+  L.push(tkCenter(st.name||"Lechuga & Co."));if(st.phone)L.push(tkCenter("WhatsApp "+st.phone));
+  L.push(sep,tkLine("Ticket "+folio(s.ts),fdate(s.ts,{day:"2-digit",month:"2-digit",year:"numeric"})),tkLine("Hora",ftime(s.ts)),sep);
+  (s.items||[]).forEach(i=>{L.push(...tkWrap(i.name));L.push(tkLine("  "+(i.size?"Talla "+i.size+" ":"")+i.qty+" x "+money(i.price).replace(".00",""),money(i.qty*i.price)))});
+  L.push(sep);
+  if(s.subtotal>s.total){L.push(tkLine("Subtotal",money(s.subtotal)));L.push(tkLine(s.promo==="primera"?"Desc. primera compra":"Descuento","-"+money(s.subtotal-s.total)))}
+  L.push(tkLine("TOTAL",money(s.total)),tkLine("Pago",s.method||""));
+  if(s.cash){L.push(tkLine("Recibido",money(s.cash)),tkLine("Cambio",money(Math.max(0,s.cash-s.total))))}
+  L.push(sep,tkCenter("Gracias por tu compra"+(s.customer?",":"")));if(s.customer)L.push(tkCenter(s.customer));
+  const web=(st.storeUrl||"").replace(/^https?:\/\//,"").replace(/\/$/,"");if(web&&web.length<=TK_W)L.push(tkCenter(web));
+  return L.join("\n");
+}
+function printTicket(s){
+  const txt=ticketPrint(s),android=/Android/i.test(navigator.userAgent);
+  if(android&&localStorage.getItem("lc-print")!=="sistema"){
+    // Android: la app gratuita RawBT manda el ticket por Bluetooth a la impresora, sin ventana de impresión.
+    const b=[0x1B,0x40,0x1B,0x61,1,0x1B,0x45,1],e=new TextEncoder();
+    const lines=txt.split("\n"),out=[...b,...e.encode(lines[0]+"\n"),0x1B,0x45,0,0x1B,0x61,0,...e.encode(lines.slice(1).join("\n")+"\n\n\n\n"),0x1D,0x56,0x42,0];
+    let bin="";out.forEach(c=>bin+=String.fromCharCode(c));
+    location.href="intent:base64,"+btoa(bin)+"#Intent;scheme=rawbt;package=ru.a402d.rawbtprinter;end;";return}
+  const el=$("#print-ticket");const lines=txt.split("\n");
+  el.innerHTML="<b>"+esc(lines[0])+"</b>\n"+esc(lines.slice(1).join("\n"));window.print();
+}
 function productText(p){const st=S.settings;return `*${p.name}*${p.season?"\nTemporada: "+p.season:""}${p.size?"\nTalla: "+p.size:""}${p.color?"\nColor: "+p.color:""}\nPrecio: ${money(p.price)}${p.desc?"\n"+p.desc:""}${p.image?"\n"+p.image:""}\n\n${st.name} · Pregunta por tu talla 👕`}
 
 /* ---------- render ---------- */
@@ -609,7 +646,7 @@ function vVender(){
     ${s.cash?`<div class="pos-change"><span>Recibido ${money(s.cash)}</span><b>Cambio ${money(Math.max(0,s.cash-s.total))}</b></div>`:""}
     <div class="ticket" id="tk">${esc(txt)}</div>
     <label>WhatsApp del cliente<input id="tk-phone" inputmode="tel" placeholder="10 dígitos" value="${esc(s.phone||"")}"></label>
-    <div class="row"><button class="wa" data-act="send-ticket">Enviar ticket por WhatsApp</button><button data-act="copy-ticket">Copiar ticket</button><button class="primary" data-act="new-sale">Nueva venta</button></div></div>`}
+    <div class="row"><button class="wa" data-act="send-ticket">Enviar ticket por WhatsApp</button><button data-act="print-ticket">🖨️ Imprimir ticket</button><button data-act="copy-ticket">Copiar ticket</button><button class="primary" data-act="new-sale">Nueva venta</button></div></div>`}
   const all=modelGroups(activeProducts()),q=UI.q.toLowerCase().trim();
   const list=all.filter(g=>(!UI.cat||g.category===UI.cat)&&(!UI.season||(g.season||NO_SEASON)===UI.season)&&(!q||[g.name,g.category,g.season,...g.colors.map(c=>c.color),...g.rows.map(r=>r.sku+" "+r.size)].join(" ").toLowerCase().includes(q)));
   const cats=[...new Set(all.map(g=>g.category).filter(Boolean))],seas=[...new Set(all.map(g=>g.season||NO_SEASON))];
@@ -1749,6 +1786,7 @@ document.addEventListener("click",async e=>{
     case "new-sale":UI.lastSale=null;render();break;
     case "send-ticket":{const ph=$("#tk-phone").value;if(phoneDigits(ph).length<11){toast("Escribe el WhatsApp del cliente");break}
       const l=document.createElement("a");l.href=waLink(ph,ticketText(UI.lastSale));l.target="_blank";l.rel="noopener";l.click();break}
+    case "print-ticket":printTicket(UI.lastSale);break;
     case "copy-ticket":copy(ticketText(UI.lastSale));break;
     case "new-prod":edOpen("new");break;
     case "open-editor":edOpen();break;
