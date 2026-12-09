@@ -278,7 +278,7 @@ code.url{font-family:var(--f-mono);font-size:.82rem;background:var(--sunk);paddi
 @media print{@page{margin:0}
   body>*:not(#print-ticket){display:none!important}
   #print-ticket{display:block!important;width:48mm;margin:0 auto;padding:2mm 0 6mm;font:2.45mm/1.35 "Courier New",monospace;color:#000;white-space:pre;overflow:hidden}
-  #print-ticket b{font-size:2.9mm}}
+  #print-ticket b{font-weight:700}}
 </style>
 </head>
 <body>
@@ -508,31 +508,34 @@ function ticketText(s){
 const TK_W=32;
 const tkPlain=t=>String(t).replace(/[  ]/g," ").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[¡¿]/g,"").replace(/[^\x20-\x7E\n]/g,"");
 const tkLine=(l,r)=>{l=tkPlain(l);r=tkPlain(r);const sp=TK_W-l.length-r.length;return sp>=1?l+" ".repeat(sp)+r:l.slice(0,TK_W)+"\n"+" ".repeat(Math.max(0,TK_W-r.length))+r};
-const tkWrap=t=>{const o=[];let c="";tkPlain(t).split(" ").forEach(w=>{if(c&&(c+" "+w).length>TK_W){o.push(c);c=w}else c=c?c+" "+w:w});if(c)o.push(c);return o};
+const tkWrap=(t,W=TK_W)=>{const o=[];let c="";tkPlain(t).split(" ").forEach(w=>{if(c&&(c+" "+w).length>W){o.push(c);c=w}else c=c?c+" "+w:w});if(c)o.push(c);return o};
 const tkCenter=t=>{t=tkPlain(t);return " ".repeat(Math.max(0,Math.floor((TK_W-t.length)/2)))+t};
 function ticketPrint(s){
   const st=S.settings,sep="-".repeat(TK_W),L=[];
   L.push(tkCenter(st.name||"Lechuga & Co."));L.push(tkCenter("El Pasito, Pasillo 2A, Local 5"),tkCenter("Juarez y 27, Chihuahua, Chih."));if(st.phone)L.push(tkCenter("WhatsApp "+st.phone));L.push(tkCenter("Lun a Sab 10:00 am - 7:00 pm"),tkCenter("Domingo 10:00 am - 3:00 pm"));
   L.push(sep,tkLine("Ticket "+folio(s.ts),fdate(s.ts,{day:"2-digit",month:"2-digit",year:"numeric"})),tkLine("Hora",ftime(s.ts)),sep);
-  (s.items||[]).forEach(i=>{L.push(...tkWrap(i.name));L.push(tkLine("  "+(i.size?"Talla "+i.size+" ":"")+i.qty+" x "+money(i.price).replace(".00",""),money(i.qty*i.price)))});
+  L.push(tkLine("CANT  DESCRIPCION","IMPORTE"),sep);
+  (s.items||[]).forEach((i,n)=>{if(n)L.push("");const pad="      ",d=tkWrap(i.name,TK_W-pad.length);
+    L.push(String(i.qty).padStart(3)+"   "+d[0],...d.slice(1).map(x=>pad+x));const tl=i.size?pad+"Talla "+tkPlain(i.size):"";
+    if(i.qty>1){if(tl)L.push(tl);L.push(tkLine(pad+money(i.price)+" c/u",money(i.qty*i.price)))}else L.push(tkLine(tl||pad,money(i.price)))});
   L.push(sep);
   if(s.subtotal>s.total){L.push(tkLine("Subtotal",money(s.subtotal)));L.push(tkLine(s.promo==="primera"?"Desc. primera compra":"Descuento","-"+money(s.subtotal-s.total)))}
-  L.push(tkLine("TOTAL",money(s.total)),tkLine("Pago",s.method||""));
+  L.push(tkLine("TOTAL",money(s.total)),"",tkLine("Pago",s.method||""));
   if(s.cash){L.push(tkLine("Recibido",money(s.cash)),tkLine("Cambio",money(Math.max(0,s.cash-s.total))))}
   L.push(sep,tkCenter("Gracias por tu compra"+(s.customer?",":"")));if(s.customer)L.push(tkCenter(s.customer));
   const web=(st.storeUrl||"").replace(/^https?:\/\//,"").replace(/\/$/,"");if(web&&web.length<=TK_W)L.push(tkCenter(web));
   return L.join("\n");
 }
 function printTicket(s){
-  const txt=ticketPrint(s),android=/Android/i.test(navigator.userAgent);
+  const txt=ticketPrint(s),lines=txt.split("\n"),bold=(l,n)=>n===0||/^TOTAL /.test(l),android=/Android/i.test(navigator.userAgent);
   if(android&&localStorage.getItem("lc-print")!=="sistema"){
     // Android: la app gratuita RawBT manda el ticket por Bluetooth a la impresora, sin ventana de impresión.
-    const b=[0x1B,0x40,0x1B,0x61,1,0x1B,0x45,1],e=new TextEncoder();
-    const lines=txt.split("\n"),out=[...b,...e.encode(lines[0]+"\n"),0x1B,0x45,0,0x1B,0x61,0,...e.encode(lines.slice(1).join("\n")+"\n\n\n\n"),0x1D,0x56,0x42,0];
+    const e=new TextEncoder(),out=[0x1B,0x40];
+    lines.forEach((l,n)=>{const B=bold(l,n);if(B)out.push(0x1B,0x45,1);out.push(...e.encode(l+"\n"));if(B)out.push(0x1B,0x45,0)});
+    out.push(...e.encode("\n\n\n"),0x1D,0x56,0x42,0);
     let bin="";out.forEach(c=>bin+=String.fromCharCode(c));
     location.href="intent:base64,"+btoa(bin)+"#Intent;scheme=rawbt;package=ru.a402d.rawbtprinter;end;";return}
-  const el=$("#print-ticket");const lines=txt.split("\n");
-  el.innerHTML="<b>"+esc(lines[0])+"</b>\n"+esc(lines.slice(1).join("\n"));window.print();
+  $("#print-ticket").innerHTML=lines.map((l,n)=>bold(l,n)?"<b>"+esc(l)+"</b>":esc(l)).join("\n");window.print();
 }
 function productText(p){const st=S.settings;return `*${p.name}*${p.season?"\nTemporada: "+p.season:""}${p.size?"\nTalla: "+p.size:""}${p.color?"\nColor: "+p.color:""}\nPrecio: ${money(p.price)}${p.desc?"\n"+p.desc:""}${p.image?"\n"+p.image:""}\n\n${st.name} · Pregunta por tu talla 👕`}
 
