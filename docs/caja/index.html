@@ -1081,6 +1081,9 @@ function vConexiones(){
     <div class="card" style="display:grid;gap:10px"><div class="row between"><h3>Servidor</h3><span class="pill ${S.err?"bad":"good"}">${S.err?"Sin conexión":"Conectado"}</span></div>
       <p class="small" style="margin:0">Esta caja está usando <code class="url">${esc(API||"—")}</code></p>
       <p class="small muted" style="margin:0">${remote?"Estás entrando por internet a través del túnel.":"Estás en la red de la tienda."} La PC debe estar encendida con <b>iniciar.bat</b> abierto.</p></div>
+    <div class="card" style="display:grid;gap:10px"><div class="row between"><h3>Impresora de tickets</h3><span class="pill">58 mm</span></div>
+      <p class="small muted" style="margin:0">${/Android/i.test(navigator.userAgent)?(localStorage.getItem("lc-print")==="sistema"?"Imprime con la ventana de impresión de Android.":"Imprime con la app <b>RawBT</b> por Bluetooth."):"Imprime con la impresora de esta computadora."} Al terminar cada venta aparece el botón <b>Imprimir ticket</b>.</p>
+      <div class="row"><button data-act="test-print">🖨️ Imprimir ticket de prueba</button>${/Android/i.test(navigator.userAgent)?`<button class="ghost tiny" data-act="print-mode">${localStorage.getItem("lc-print")==="sistema"?"Usar RawBT":"Usar ventana de impresión"}</button>`:""}</div></div>
     <div class="card" style="display:grid;gap:10px"><div class="row between"><h3>Página web</h3><span class="pill ${withPhoto===ps.length&&ps.length?"good":"warn"}">${withPhoto}/${ps.length} con foto</span></div>
       ${web?`<p class="small" style="margin:0"><a href="${esc(web)}" target="_blank" rel="noopener">${esc(web)}</a></p>`:`<p class="small muted" style="margin:0">Falta poner la dirección de la página en Ajustes.</p>`}
       <p class="small muted" style="margin:0">Publicar sube a GitHub los productos activos con su foto, precio y tallas. Nunca sube costos, ventas ni finanzas.</p>
@@ -1790,6 +1793,8 @@ document.addEventListener("click",async e=>{
     case "send-ticket":{const ph=$("#tk-phone").value;if(phoneDigits(ph).length<11){toast("Escribe el WhatsApp del cliente");break}
       const l=document.createElement("a");l.href=waLink(ph,ticketText(UI.lastSale));l.target="_blank";l.rel="noopener";l.click();break}
     case "print-ticket":printTicket(UI.lastSale);break;
+    case "test-print":printTicket({ts:Date.now(),items:[{qty:1,name:"PRUEBA - no es venta",size:"M",price:0}],subtotal:0,total:0,method:"Prueba"});break;
+    case "print-mode":{const v=localStorage.getItem("lc-print")==="sistema"?"rawbt":"sistema";localStorage.setItem("lc-print",v);lastKey="";render();toast(v==="sistema"?"Imprimirá con la ventana de impresión":"Imprimirá con RawBT");break}
     case "copy-ticket":copy(ticketText(UI.lastSale));break;
     case "new-prod":edOpen("new");break;
     case "open-editor":edOpen();break;
