@@ -24,12 +24,12 @@ h2{font-weight:400;font-size:1.25rem;margin:40px 0 12px}.p{font-size:1.5rem;colo
 .d li{margin:4px 0}footer{border-top:1px solid #283542;margin-top:64px;padding:24px 0;color:#b4bbc1;font-size:.875rem}`;
 
 const HORARIO = "Lunes a sábado de 10 am a 7 pm, domingo de 10 am a 3 pm. En diciembre abrimos desde las 9 am";
-const DIRECCION = "Calle Juárez y 27, El Pasito, pasillo 2A, local 5, Chihuahua, Chih.";
+const DIRECCION = "Juárez y 27, Centro Comercial El Pasito, pasillo 2A, local 5, Chihuahua, Chih.";
 
 function negocio(st) {
   return { "@type": "ClothingStore", "@id": SITE + "#tienda", name: "Lechuga & Co.", url: SITE, image: SITE + "marca/sello.png", logo: SITE + "marca/sello.png",
     telephone: "+52" + String(st.phone || "").replace(/\D/g, ""), foundingDate: "1990", currenciesAccepted: "MXN",
-    address: { "@type": "PostalAddress", streetAddress: "Calle Juárez y 27, El Pasito, pasillo 2A, local 5", addressLocality: "Chihuahua", addressRegion: "Chihuahua", addressCountry: "MX" },
+    address: { "@type": "PostalAddress", streetAddress: "Juárez y 27, Centro Comercial El Pasito, pasillo 2A, local 5", addressLocality: "Chihuahua", addressRegion: "Chihuahua", addressCountry: "MX" },
     openingHoursSpecification: [
       { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "10:00", closes: "19:00" },
       { "@type": "OpeningHoursSpecification", dayOfWeek: "Sunday", opens: "10:00", closes: "15:00" },
