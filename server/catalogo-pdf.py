@@ -1,6 +1,6 @@
 # Catálogo en PDF con todos los modelos publicados en la tienda (docs/catalogo.json).
 # Uso: python server\catalogo-pdf.py  -> genera docs/catalogo-lechuga.pdf (necesita Microsoft Edge).
-import json, re, os, html, subprocess, tempfile, pathlib, collections
+import json, re, os, html, subprocess, tempfile, pathlib, collections, time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
@@ -81,6 +81,11 @@ def card(name):
     base = min(prices.values())
     extra = sorted({p for p in prices.values() if p != base})
     note = "".join(f'<div class="note">{"–".join([s for s in sizes if prices[s]==p][::max(1,len([s for s in sizes if prices[s]==p])-1)])}: {money(p)}</div>' for p in extra)
+    # Si el precio cambia según el color, se muestra el más bajo y se anota el de los demás colores.
+    by_color = {k: min(c["sizes"].values()) for k, c in cols}
+    if len(set(by_color.values())) > 1:
+        base = min(by_color.values())
+        note = "".join(f'<div class="note">{esc(k)}: {money(p)}</div>' for k, p in by_color.items() if p != base)
     parts = [x.strip() for x in m["desc"].split("·") if x.strip()]
     tag = parts[0] if len(parts) > 1 and len(parts[0]) < 34 and not any(w in parts[0].lower() for w in ("forro", "tejido", "exterior", "cierre")) else ""
     feats = [p for p in parts if p != tag][:5]
@@ -192,6 +197,13 @@ doc = f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Cat�
 tmp = ROOT / "data" / "catalogo-pdf.html"
 tmp.write_text(doc, encoding="utf-8")
 prof = tempfile.mkdtemp(prefix="edge-pdf-")
+NEW = pathlib.Path(prof) / "catalogo.pdf"
 subprocess.run([EDGE, "--headless=new", "--disable-gpu", f"--user-data-dir={prof}", "--no-pdf-header-footer", "--virtual-time-budget=15000",
-                "--allow-file-access-from-files", f"--print-to-pdf={OUT}", tmp.as_uri()], check=True, timeout=180)
+                "--allow-file-access-from-files", f"--print-to-pdf={NEW}", tmp.as_uri()], check=True, timeout=180)
+# Edge puede regresar antes de terminar de escribir: se espera el archivo completo y hasta entonces se reemplaza el publicado.
+limit = time.time() + 90
+while not (NEW.exists() and NEW.read_bytes()[-32:].rstrip().endswith(b"%%EOF")):
+    if time.time() > limit: raise SystemExit("Edge no terminó de generar el PDF")
+    time.sleep(0.3)
+OUT.write_bytes(NEW.read_bytes())
 print(f"{OUT} ({len(names)} modelos, {len(pages)+2} páginas)")

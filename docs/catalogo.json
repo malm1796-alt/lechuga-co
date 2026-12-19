@@ -1,5 +1,5 @@
 {
- "publishedAt": 1797717686357,
+ "publishedAt": 1797719218844,
  "settings": {
   "name": "Lechuga & Co.",
   "tagline": "American Clothing desde 1990",
@@ -739,7 +739,7 @@
    "season": "Otoño-Invierno 2026",
    "size": "S",
    "color": "Café",
-   "price": 700,
+   "price": 600,
    "desc": "Cálida y versátil · Tela tipo pana suave y cálida · Bolsillo interior (uno en cada lado) · Bolsillos en el pecho con solapa y botón · Bolsillos laterales · Cierre frontal con botones · Puños con botón",
    "photo": "fotos/2edf57b20625c133.jpg",
    "stock": 3
@@ -751,7 +751,7 @@
    "season": "Otoño-Invierno 2026",
    "size": "M",
    "color": "Café",
-   "price": 700,
+   "price": 600,
    "desc": "Cálida y versátil · Tela tipo pana suave y cálida · Bolsillo interior (uno en cada lado) · Bolsillos en el pecho con solapa y botón · Bolsillos laterales · Cierre frontal con botones · Puños con botón",
    "photo": "fotos/2edf57b20625c133.jpg",
    "stock": 3
@@ -763,7 +763,7 @@
    "season": "Otoño-Invierno 2026",
    "size": "L",
    "color": "Café",
-   "price": 700,
+   "price": 600,
    "desc": "Cálida y versátil · Tela tipo pana suave y cálida · Bolsillo interior (uno en cada lado) · Bolsillos en el pecho con solapa y botón · Bolsillos laterales · Cierre frontal con botones · Puños con botón",
    "photo": "fotos/2edf57b20625c133.jpg",
    "stock": 3
@@ -775,7 +775,7 @@
    "season": "Otoño-Invierno 2026",
    "size": "XL",
    "color": "Café",
-   "price": 700,
+   "price": 600,
    "desc": "Cálida y versátil · Tela tipo pana suave y cálida · Bolsillo interior (uno en cada lado) · Bolsillos en el pecho con solapa y botón · Bolsillos laterales · Cierre frontal con botones · Puños con botón",
    "photo": "fotos/2edf57b20625c133.jpg",
    "stock": 3
@@ -835,7 +835,7 @@
    "season": "Otoño-Invierno 2026",
    "size": "2XL",
    "color": "Café",
-   "price": 700,
+   "price": 600,
    "desc": "Cálida y versátil · Tela tipo pana suave y cálida · Bolsillo interior (uno en cada lado) · Bolsillos en el pecho con solapa y botón · Bolsillos laterales · Cierre frontal con botones · Puños con botón",
    "photo": "fotos/2edf57b20625c133.jpg",
    "stock": 3
@@ -1339,7 +1339,7 @@
    "season": "Otoño-Invierno 2026",
    "size": "2XL",
    "color": "Negro",
-   "price": 600,
+   "price": 550,
    "desc": "Forro interior tipo borrega · Capucha con cordones · Cierre completo · Bolsillos tipo canguro · Puños y cintura de resorte",
    "photo": "fotos/e1eb4a6454836122.jpg",
    "stock": 3
