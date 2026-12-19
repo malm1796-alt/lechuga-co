@@ -4,8 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d151d">
-<title>Lechuga &amp; Co. · Ropa, chamarras y sudaderas</title>
-<meta name="description" content="Chamarras, sudaderas, camisas de franela y chalecos. Colección de invierno. Pide por WhatsApp.">
+<title>Chamarras y sudaderas para hombre en Chihuahua | Lechuga &amp; Co.</title>
+<meta name="description" content="Chamarras, sudaderas y camisas de franela en Chihuahua. Visítanos en El Pasito, pasillo 2A, local 5, o pide por WhatsApp.">
+<link rel="canonical" href="https://malm1796-alt.github.io/lechuga-co/">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:site_name" content="Lechuga &amp; Co."><meta property="og:title" content="Chamarras y sudaderas para hombre en Chihuahua | Lechuga &amp; Co."><meta property="og:description" content="Chamarras, sudaderas y camisas de franela en Chihuahua. Visítanos en El Pasito, pasillo 2A, local 5, o pide por WhatsApp."><meta property="og:url" content="https://malm1796-alt.github.io/lechuga-co/"><meta property="og:image" content="https://malm1796-alt.github.io/lechuga-co/marca/portada-invierno.webp"><meta name="twitter:card" content="summary_large_image">
+<!--google:inicio--><script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","@id":"https://malm1796-alt.github.io/lechuga-co/#tienda","name":"Lechuga & Co.","url":"https://malm1796-alt.github.io/lechuga-co/","image":"https://malm1796-alt.github.io/lechuga-co/marca/sello.png","logo":"https://malm1796-alt.github.io/lechuga-co/marca/sello.png","telephone":"+526141383986","foundingDate":"1990","currenciesAccepted":"MXN","address":{"@type":"PostalAddress","streetAddress":"Calle Juárez y 27, El Pasito, pasillo 2A, local 5","addressLocality":"Chihuahua","addressRegion":"Chihuahua","addressCountry":"MX"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"10:00","closes":"15:00"}]}</script><!--google:fin-->
 <link rel="icon" href="marca/sello.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap">
@@ -413,10 +416,10 @@ function render(){
     <section class="wrap sect" id="contacto"><div class="sect-top"><h2 class="sect-h">Contacto</h2></div><div class="contact">
       <div><h3>WhatsApp</h3>${st.phone?`<span class="tel">${esc(st.phone)}</span><a class="btn wa" href="${esc(wa(`Hola ${st.name} 👋 Tengo una pregunta.`))}" target="_blank" rel="noopener">Escríbenos</a>`:'<span class="note">Pronto publicaremos nuestro número.</span>'}</div>
       <div><h3>Empresas</h3><span class="note">Uniformes y pedidos por caja para empresas e industria. Pide tu cotización por WhatsApp.</span></div>
-      <div><h3>Dónde estamos</h3><span class="note">${esc(st.city||"México")}. Envío a domicilio en la ciudad de Chihuahua.</span></div></div></section>
+      <div><h3>Dónde estamos</h3><span class="note">Calle Juárez y 27, El Pasito, pasillo 2A, local 5, ${esc(st.city||"México")}.<br>Lunes a sábado de 10 am a 7 pm, domingo de 10 am a 3 pm.<br>Envío a domicilio en la ciudad de Chihuahua.</span></div></div></section>
   </main>
   <footer><div class="wrap foot"><div><a class="brand" href="#inicio">${MTN}<span>Lechuga &amp; Co.</span></a><p style="margin-top:var(--s4)">Ropa y básicos de temporada desde 1990.<br>${esc(st.city||"")}</p></div>
-    <div><h3>Explora</h3><nav aria-label="Explora"><a href="#coleccion">Colección ${esc(featured)}</a>${!sl&&pr?'<a href="#promocion">Promociones</a>':""}<a href="#nosotros">Nosotros</a><a href="catalogo-lechuga.pdf?v=${C.publishedAt||""}" target="_blank" rel="noopener">Catálogo en PDF</a></nav></div>
+    <div><h3>Explora</h3><nav aria-label="Explora"><a href="#coleccion">Colección ${esc(featured)}</a>${!sl&&pr?'<a href="#promocion">Promociones</a>':""}<a href="modelos/">Todos los modelos</a><a href="#nosotros">Nosotros</a><a href="catalogo-lechuga.pdf?v=${C.publishedAt||""}" target="_blank" rel="noopener">Catálogo en PDF</a></nav></div>
     <div><h3>Atención</h3><nav aria-label="Atención">${st.phone?`<a href="${esc(wa("Hola 👋"))}" target="_blank" rel="noopener">WhatsApp</a>`:""}<a href="#" data-act="reg">Registro de clientes</a><a href="#" data-act="priv">Aviso de privacidad</a></nav></div></div>
     <div class="wrap legal">© ${new Date().getFullYear()} Lechuga &amp; Co.${C.publishedAt?` Catálogo actualizado el ${new Date(C.publishedAt).toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric"})}. Existencias sujetas a disponibilidad.`:""}</div></footer>`;
   h+=sheetHTML(all)+bagHTML()+regHTML()+privHTML();

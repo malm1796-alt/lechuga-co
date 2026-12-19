@@ -282,13 +282,14 @@ async function publishStore() {
     items };
   fs.writeFileSync(path.join(DOCS, "catalogo.json"), JSON.stringify(catalog, null, 1));
   try { require("./feed-meta").writeMetaFeed(); } catch (e) { console.log("  Catálogo de Meta: no se pudo generar:", e.message); }
+  try { require("./paginas-google").writePages(); } catch (e) { console.log("  Páginas para Google: no se pudieron generar:", e.message); }
   // Catálogo en PDF para descargar desde la página (docs/catalogo-lechuga.pdf). Si falla, la tienda se publica igual.
   await new Promise(r => require("node:child_process").execFile("python", [path.join(__dirname, "catalogo-pdf.py")], { timeout: 180e3, windowsHide: true },
     e => { if (e) console.log("  Catálogo PDF: no se pudo generar:", e.message.slice(0, 200)); r(); }));
   if (!fs.existsSync(path.join(ROOT, ".git"))) return { ok: true, pushed: false, message: "Catálogo generado. Falta conectar la carpeta con GitHub para subirlo." };
   // Con una base de datos de prueba (LECHUGA_DB) nunca se sube nada a la página real.
   if (process.env.LECHUGA_DB) return { ok: true, pushed: false, message: "Catálogo generado (modo de prueba: no se subió a GitHub)." };
-  await git(["add", "-A", "docs/catalogo.json", "docs/fotos", "docs/catalogo-meta.csv", "docs/catalogo-lechuga.pdf"]);
+  await git(["add", "-A", "docs/catalogo.json", "docs/fotos", "docs/catalogo-meta.csv", "docs/catalogo-lechuga.pdf", "docs/modelos", "docs/sitemap.xml"]);
   const c = await git(["commit", "-m", "Actualiza catálogo de la tienda"]);
   if (!c.ok && !/nothing to commit|nada para hacer commit/i.test(c.out)) return { ok: false, pushed: false, message: "No se pudo guardar el cambio en git: " + c.out.slice(0, 300) };
   const p = await git(["push"]);
