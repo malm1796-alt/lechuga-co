@@ -1,5 +1,5 @@
 {
- "publishedAt": 1795931485332,
+ "publishedAt": 1797717686357,
  "settings": {
   "name": "Lechuga & Co.",
   "tagline": "American Clothing desde 1990",
@@ -33,13 +33,7 @@
    "minimum": 1000,
    "end": "2026-11-30"
   },
-  "sale": {
-   "title": "Buen Fin",
-   "percent": 10,
-   "minimum": 1000,
-   "start": "2026-11-10",
-   "end": "2026-11-30"
-  }
+  "sale": null
  },
  "items": [
   {
@@ -52,7 +46,7 @@
    "price": 350,
    "desc": "Tela suave y ligera · Diseño clásico y versátil · Cuello clásico · Dos bolsillos frontales con solapa y botón · Puño con botón",
    "photo": "fotos/fa190b074c5cd1f7.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "camisa-de-franela-ligera-cuadros-negro-y-blanco-m",
@@ -64,7 +58,7 @@
    "price": 350,
    "desc": "Tela suave y ligera · Diseño clásico y versátil · Cuello clásico · Dos bolsillos frontales con solapa y botón · Puño con botón",
    "photo": "fotos/fa190b074c5cd1f7.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "camisa-de-franela-ligera-cuadros-negro-y-blanco-l",
@@ -88,7 +82,7 @@
    "price": 350,
    "desc": "Tela suave y ligera · Diseño clásico y versátil · Cuello clásico · Dos bolsillos frontales con solapa y botón · Puño con botón",
    "photo": "fotos/fa190b074c5cd1f7.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "camisa-de-franela-ligera-cuadros-negro-y-blanco-2xl",
@@ -100,7 +94,7 @@
    "price": 350,
    "desc": "Tela suave y ligera · Diseño clásico y versátil · Cuello clásico · Dos bolsillos frontales con solapa y botón · Puño con botón",
    "photo": "fotos/fa190b074c5cd1f7.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-acolchada-negro-s",
@@ -112,7 +106,7 @@
    "price": 650,
    "desc": "Ligera y abrigadora · Diseño acolchado · Capucha integrada con interior afelpado · Forro interior suave y térmico · Cierre frontal de alta calidad · Bolsillos laterales con cierre · Puños elásticos",
    "photo": "fotos/0cb40a5bc5de70cf.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-acolchada-negro-m",
@@ -124,7 +118,7 @@
    "price": 650,
    "desc": "Ligera y abrigadora · Diseño acolchado · Capucha integrada con interior afelpado · Forro interior suave y térmico · Cierre frontal de alta calidad · Bolsillos laterales con cierre · Puños elásticos",
    "photo": "fotos/0cb40a5bc5de70cf.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-acolchada-negro-l",
@@ -148,7 +142,7 @@
    "price": 650,
    "desc": "Ligera y abrigadora · Diseño acolchado · Capucha integrada con interior afelpado · Forro interior suave y térmico · Cierre frontal de alta calidad · Bolsillos laterales con cierre · Puños elásticos",
    "photo": "fotos/0cb40a5bc5de70cf.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-acolchada-negro-2xl",
@@ -160,7 +154,7 @@
    "price": 650,
    "desc": "Ligera y abrigadora · Diseño acolchado · Capucha integrada con interior afelpado · Forro interior suave y térmico · Cierre frontal de alta calidad · Bolsillos laterales con cierre · Puños elásticos",
    "photo": "fotos/0cb40a5bc5de70cf.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-bomber-cafe-s",
@@ -172,7 +166,7 @@
    "price": 500,
    "desc": "Ligera y versátil · Tela ligera y cómoda · Diseño clásico y moderno · Cuello tipo bomber · Cierre frontal de alta calidad · Puños elásticos acanalados · Forro interior suave · Dos bolsillos laterales",
    "photo": "fotos/8cc2999bb855b1c5.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-bomber-cafe-m",
@@ -184,7 +178,7 @@
    "price": 500,
    "desc": "Ligera y versátil · Tela ligera y cómoda · Diseño clásico y moderno · Cuello tipo bomber · Cierre frontal de alta calidad · Puños elásticos acanalados · Forro interior suave · Dos bolsillos laterales",
    "photo": "fotos/8cc2999bb855b1c5.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-bomber-cafe-l",
@@ -208,7 +202,7 @@
    "price": 500,
    "desc": "Ligera y versátil · Tela ligera y cómoda · Diseño clásico y moderno · Cuello tipo bomber · Cierre frontal de alta calidad · Puños elásticos acanalados · Forro interior suave · Dos bolsillos laterales",
    "photo": "fotos/8cc2999bb855b1c5.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-bomber-negro-s",
@@ -220,7 +214,7 @@
    "price": 500,
    "desc": "Ligera y versátil · Tela ligera y cómoda · Diseño clásico y moderno · Cuello tipo bomber · Cierre frontal de alta calidad · Puños elásticos acanalados · Forro interior suave · Dos bolsillos laterales",
    "photo": "fotos/951130890c2623a9.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-bomber-negro-m",
@@ -232,7 +226,7 @@
    "price": 500,
    "desc": "Ligera y versátil · Tela ligera y cómoda · Diseño clásico y moderno · Cuello tipo bomber · Cierre frontal de alta calidad · Puños elásticos acanalados · Forro interior suave · Dos bolsillos laterales",
    "photo": "fotos/951130890c2623a9.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-bomber-negro-l",
@@ -256,7 +250,7 @@
    "price": 500,
    "desc": "Ligera y versátil · Tela ligera y cómoda · Diseño clásico y moderno · Cuello tipo bomber · Cierre frontal de alta calidad · Puños elásticos acanalados · Forro interior suave · Dos bolsillos laterales",
    "photo": "fotos/951130890c2623a9.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-bomber-cafe-2xl",
@@ -268,7 +262,7 @@
    "price": 500,
    "desc": "Ligera y versátil · Tela ligera y cómoda · Diseño clásico y moderno · Cuello tipo bomber · Cierre frontal de alta calidad · Puños elásticos acanalados · Forro interior suave · Dos bolsillos laterales",
    "photo": "fotos/8cc2999bb855b1c5.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-bomber-negro-2xl",
@@ -280,7 +274,7 @@
    "price": 500,
    "desc": "Ligera y versátil · Tela ligera y cómoda · Diseño clásico y moderno · Cuello tipo bomber · Cierre frontal de alta calidad · Puños elásticos acanalados · Forro interior suave · Dos bolsillos laterales",
    "photo": "fotos/951130890c2623a9.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-cascada-retro-cuadros-gris-m",
@@ -292,7 +286,7 @@
    "price": 700,
    "desc": "Exterior de franela a cuadros · Forro tipo borrega en cuerpo y capucha · Capucha con cordones · Cierre completo · 2 bolsillos en pecho con solapa y botón · Bolsillos para mano",
    "photo": "fotos/8467b40dc2cc7743.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-cascada-retro-cuadros-gris-l",
@@ -304,7 +298,7 @@
    "price": 700,
    "desc": "Exterior de franela a cuadros · Forro tipo borrega en cuerpo y capucha · Capucha con cordones · Cierre completo · 2 bolsillos en pecho con solapa y botón · Bolsillos para mano",
    "photo": "fotos/8467b40dc2cc7743.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-cascada-retro-cuadros-gris-xl",
@@ -316,7 +310,7 @@
    "price": 700,
    "desc": "Exterior de franela a cuadros · Forro tipo borrega en cuerpo y capucha · Capucha con cordones · Cierre completo · 2 bolsillos en pecho con solapa y botón · Bolsillos para mano",
    "photo": "fotos/8467b40dc2cc7743.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-cascada-retro-cuadros-gris-2xl",
@@ -328,7 +322,7 @@
    "price": 700,
    "desc": "Exterior de franela a cuadros · Forro tipo borrega en cuerpo y capucha · Capucha con cordones · Cierre completo · 2 bolsillos en pecho con solapa y botón · Bolsillos para mano",
    "photo": "fotos/8467b40dc2cc7743.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-cascada-retro-cuadros-cafe-m",
@@ -340,7 +334,7 @@
    "price": 700,
    "desc": "Exterior de franela a cuadros · Forro tipo borrega en cuerpo y capucha · Capucha con cordones · Cierre completo · 2 bolsillos en pecho con solapa y botón · Bolsillos para mano",
    "photo": "fotos/8467b40dc2cc7743.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-cascada-retro-cuadros-cafe-l",
@@ -352,7 +346,7 @@
    "price": 700,
    "desc": "Exterior de franela a cuadros · Forro tipo borrega en cuerpo y capucha · Capucha con cordones · Cierre completo · 2 bolsillos en pecho con solapa y botón · Bolsillos para mano",
    "photo": "fotos/8467b40dc2cc7743.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-cascada-retro-cuadros-cafe-xl",
@@ -364,7 +358,7 @@
    "price": 700,
    "desc": "Exterior de franela a cuadros · Forro tipo borrega en cuerpo y capucha · Capucha con cordones · Cierre completo · 2 bolsillos en pecho con solapa y botón · Bolsillos para mano",
    "photo": "fotos/8467b40dc2cc7743.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-cascada-retro-cuadros-cafe-2xl",
@@ -376,7 +370,7 @@
    "price": 700,
    "desc": "Exterior de franela a cuadros · Forro tipo borrega en cuerpo y capucha · Capucha con cordones · Cierre completo · 2 bolsillos en pecho con solapa y botón · Bolsillos para mano",
    "photo": "fotos/8467b40dc2cc7743.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-cascada-retro-cuadros-azul-m",
@@ -388,7 +382,7 @@
    "price": 700,
    "desc": "Exterior de franela a cuadros · Forro tipo borrega en cuerpo y capucha · Capucha con cordones · Cierre completo · 2 bolsillos en pecho con solapa y botón · Bolsillos para mano",
    "photo": "fotos/8467b40dc2cc7743.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-cascada-retro-cuadros-azul-l",
@@ -400,7 +394,7 @@
    "price": 700,
    "desc": "Exterior de franela a cuadros · Forro tipo borrega en cuerpo y capucha · Capucha con cordones · Cierre completo · 2 bolsillos en pecho con solapa y botón · Bolsillos para mano",
    "photo": "fotos/8467b40dc2cc7743.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-cascada-retro-cuadros-azul-xl",
@@ -412,7 +406,7 @@
    "price": 700,
    "desc": "Exterior de franela a cuadros · Forro tipo borrega en cuerpo y capucha · Capucha con cordones · Cierre completo · 2 bolsillos en pecho con solapa y botón · Bolsillos para mano",
    "photo": "fotos/8467b40dc2cc7743.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-cascada-retro-cuadros-azul-2xl",
@@ -424,7 +418,151 @@
    "price": 700,
    "desc": "Exterior de franela a cuadros · Forro tipo borrega en cuerpo y capucha · Capucha con cordones · Cierre completo · 2 bolsillos en pecho con solapa y botón · Bolsillos para mano",
    "photo": "fotos/8467b40dc2cc7743.jpg",
-   "stock": 0
+   "stock": 3
+  },
+  {
+   "id": "HK95008M-NEG-S",
+   "name": "Chamarra Casual Original Deluxe",
+   "category": "Chamarras",
+   "season": "Otoño-Invierno 2026",
+   "size": "S",
+   "color": "Negro",
+   "price": 650,
+   "desc": "Tejido 190 g, 100% poliéster · Forrada de lana · Bolsillos para mano · Cremallera completa · Resistente al agua · Lavado industrial · Talla S: largo 68.8 cm, pecho 118 cm",
+   "photo": "fotos/beed46f164e7404b.webp",
+   "stock": 3
+  },
+  {
+   "id": "HK95008M-NEG-M",
+   "name": "Chamarra Casual Original Deluxe",
+   "category": "Chamarras",
+   "season": "Otoño-Invierno 2026",
+   "size": "M",
+   "color": "Negro",
+   "price": 650,
+   "desc": "Tejido 190 g, 100% poliéster · Forrada de lana · Bolsillos para mano · Cremallera completa · Resistente al agua · Lavado industrial · Talla M: largo 71.3 cm, pecho 122 cm",
+   "photo": "fotos/beed46f164e7404b.webp",
+   "stock": 3
+  },
+  {
+   "id": "HK95008M-NEG-L",
+   "name": "Chamarra Casual Original Deluxe",
+   "category": "Chamarras",
+   "season": "Otoño-Invierno 2026",
+   "size": "L",
+   "color": "Negro",
+   "price": 650,
+   "desc": "Tejido 190 g, 100% poliéster · Forrada de lana · Bolsillos para mano · Cremallera completa · Resistente al agua · Lavado industrial · Talla L: largo 73.8 cm, pecho 128 cm",
+   "photo": "fotos/beed46f164e7404b.webp",
+   "stock": 3
+  },
+  {
+   "id": "HK95008M-NEG-XL",
+   "name": "Chamarra Casual Original Deluxe",
+   "category": "Chamarras",
+   "season": "Otoño-Invierno 2026",
+   "size": "XL",
+   "color": "Negro",
+   "price": 650,
+   "desc": "Tejido 190 g, 100% poliéster · Forrada de lana · Bolsillos para mano · Cremallera completa · Resistente al agua · Lavado industrial · Talla XL: largo 76.3 cm, pecho 130 cm",
+   "photo": "fotos/beed46f164e7404b.webp",
+   "stock": 3
+  },
+  {
+   "id": "HK95008M-NEG-2XL",
+   "name": "Chamarra Casual Original Deluxe",
+   "category": "Chamarras",
+   "season": "Otoño-Invierno 2026",
+   "size": "2XL",
+   "color": "Negro",
+   "price": 650,
+   "desc": "Tejido 190 g, 100% poliéster · Forrada de lana · Bolsillos para mano · Cremallera completa · Resistente al agua · Lavado industrial · Talla 2XL: largo 78.8 cm, pecho 134 cm",
+   "photo": "fotos/beed46f164e7404b.webp",
+   "stock": 3
+  },
+  {
+   "id": "HK95008M-NEG-3XL",
+   "name": "Chamarra Casual Original Deluxe",
+   "category": "Chamarras",
+   "season": "Otoño-Invierno 2026",
+   "size": "3XL",
+   "color": "Negro",
+   "price": 650,
+   "desc": "Tejido 190 g, 100% poliéster · Forrada de lana · Bolsillos para mano · Cremallera completa · Resistente al agua · Lavado industrial · Talla 3XL: largo 81.3 cm, pecho 138 cm",
+   "photo": "fotos/beed46f164e7404b.webp",
+   "stock": 3
+  },
+  {
+   "id": "HK95008M-AZM-S",
+   "name": "Chamarra Casual Original Deluxe",
+   "category": "Chamarras",
+   "season": "Otoño-Invierno 2026",
+   "size": "S",
+   "color": "Azul marino",
+   "price": 650,
+   "desc": "Tejido 190 g, 100% poliéster · Forrada de lana · Bolsillos para mano · Cremallera completa · Resistente al agua · Lavado industrial · Talla S: largo 68.8 cm, pecho 118 cm",
+   "photo": "fotos/5256b06a9010db39.png",
+   "stock": 3
+  },
+  {
+   "id": "HK95008M-AZM-M",
+   "name": "Chamarra Casual Original Deluxe",
+   "category": "Chamarras",
+   "season": "Otoño-Invierno 2026",
+   "size": "M",
+   "color": "Azul marino",
+   "price": 650,
+   "desc": "Tejido 190 g, 100% poliéster · Forrada de lana · Bolsillos para mano · Cremallera completa · Resistente al agua · Lavado industrial · Talla M: largo 71.3 cm, pecho 122 cm",
+   "photo": "fotos/5256b06a9010db39.png",
+   "stock": 3
+  },
+  {
+   "id": "HK95008M-AZM-L",
+   "name": "Chamarra Casual Original Deluxe",
+   "category": "Chamarras",
+   "season": "Otoño-Invierno 2026",
+   "size": "L",
+   "color": "Azul marino",
+   "price": 650,
+   "desc": "Tejido 190 g, 100% poliéster · Forrada de lana · Bolsillos para mano · Cremallera completa · Resistente al agua · Lavado industrial · Talla L: largo 73.8 cm, pecho 128 cm",
+   "photo": "fotos/5256b06a9010db39.png",
+   "stock": 3
+  },
+  {
+   "id": "HK95008M-AZM-XL",
+   "name": "Chamarra Casual Original Deluxe",
+   "category": "Chamarras",
+   "season": "Otoño-Invierno 2026",
+   "size": "XL",
+   "color": "Azul marino",
+   "price": 650,
+   "desc": "Tejido 190 g, 100% poliéster · Forrada de lana · Bolsillos para mano · Cremallera completa · Resistente al agua · Lavado industrial · Talla XL: largo 76.3 cm, pecho 130 cm",
+   "photo": "fotos/5256b06a9010db39.png",
+   "stock": 3
+  },
+  {
+   "id": "HK95008M-AZM-2XL",
+   "name": "Chamarra Casual Original Deluxe",
+   "category": "Chamarras",
+   "season": "Otoño-Invierno 2026",
+   "size": "2XL",
+   "color": "Azul marino",
+   "price": 650,
+   "desc": "Tejido 190 g, 100% poliéster · Forrada de lana · Bolsillos para mano · Cremallera completa · Resistente al agua · Lavado industrial · Talla 2XL: largo 78.8 cm, pecho 134 cm",
+   "photo": "fotos/5256b06a9010db39.png",
+   "stock": 3
+  },
+  {
+   "id": "HK95008M-AZM-3XL",
+   "name": "Chamarra Casual Original Deluxe",
+   "category": "Chamarras",
+   "season": "Otoño-Invierno 2026",
+   "size": "3XL",
+   "color": "Azul marino",
+   "price": 650,
+   "desc": "Tejido 190 g, 100% poliéster · Forrada de lana · Bolsillos para mano · Cremallera completa · Resistente al agua · Lavado industrial · Talla 3XL: largo 81.3 cm, pecho 138 cm",
+   "photo": "fotos/5256b06a9010db39.png",
+   "stock": 3
   },
   {
    "id": "chamarra-impermeable-verde-olivo-s",
@@ -436,7 +574,7 @@
    "price": 1100,
    "desc": "Cálida, versátil y funcional · Tela exterior impermeable y resistente · Forro interior acolchado con cuadrícula · Gorro · Cuello afelpado · Doble cierre (chamarra + forro interior) · Bolsillos laterales con cierre · Puños ajustables",
    "photo": "fotos/14e3678176c04fbe.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-impermeable-verde-olivo-m",
@@ -448,7 +586,7 @@
    "price": 1100,
    "desc": "Cálida, versátil y funcional · Tela exterior impermeable y resistente · Forro interior acolchado con cuadrícula · Gorro · Cuello afelpado · Doble cierre (chamarra + forro interior) · Bolsillos laterales con cierre · Puños ajustables",
    "photo": "fotos/14e3678176c04fbe.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-impermeable-verde-olivo-l",
@@ -472,7 +610,7 @@
    "price": 1100,
    "desc": "Cálida, versátil y funcional · Tela exterior impermeable y resistente · Forro interior acolchado con cuadrícula · Gorro · Cuello afelpado · Doble cierre (chamarra + forro interior) · Bolsillos laterales con cierre · Puños ajustables",
    "photo": "fotos/14e3678176c04fbe.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-impermeable-negro-s",
@@ -484,7 +622,7 @@
    "price": 1100,
    "desc": "Cálida, versátil y funcional · Tela ligera repelente al agua · Gorro ajustable y afelpado · Forro interior acolchado con cuadrícula · Cuello afelpado · Bolsillos laterales con cierre · Puños ajustables",
    "photo": "fotos/9c182f0e7e601697.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-impermeable-negro-m",
@@ -496,7 +634,7 @@
    "price": 1100,
    "desc": "Cálida, versátil y funcional · Tela ligera repelente al agua · Gorro ajustable y afelpado · Forro interior acolchado con cuadrícula · Cuello afelpado · Bolsillos laterales con cierre · Puños ajustables",
    "photo": "fotos/9c182f0e7e601697.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-impermeable-negro-l",
@@ -520,7 +658,7 @@
    "price": 1100,
    "desc": "Cálida, versátil y funcional · Tela ligera repelente al agua · Gorro ajustable y afelpado · Forro interior acolchado con cuadrícula · Cuello afelpado · Bolsillos laterales con cierre · Puños ajustables",
    "photo": "fotos/9c182f0e7e601697.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-impermeable-verde-olivo-2xl",
@@ -532,7 +670,7 @@
    "price": 1100,
    "desc": "Cálida, versátil y funcional · Tela exterior impermeable y resistente · Forro interior acolchado con cuadrícula · Gorro · Cuello afelpado · Doble cierre (chamarra + forro interior) · Bolsillos laterales con cierre · Puños ajustables",
    "photo": "fotos/14e3678176c04fbe.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-impermeable-negro-2xl",
@@ -544,7 +682,7 @@
    "price": 1100,
    "desc": "Cálida, versátil y funcional · Tela ligera repelente al agua · Gorro ajustable y afelpado · Forro interior acolchado con cuadrícula · Cuello afelpado · Bolsillos laterales con cierre · Puños ajustables",
    "photo": "fotos/9c182f0e7e601697.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-parka-con-capucha-negro-s",
@@ -556,7 +694,7 @@
    "price": 800,
    "desc": "Acolchada y abrigadora · Capucha desmontable con broches · Forro interior de lana · Cierre completo · Bolsillos para mano · Puños ajustados",
    "photo": "fotos/a612ddf4f7523cc9.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-parka-con-capucha-negro-m",
@@ -568,7 +706,7 @@
    "price": 800,
    "desc": "Acolchada y abrigadora · Capucha desmontable con broches · Forro interior de lana · Cierre completo · Bolsillos para mano · Puños ajustados",
    "photo": "fotos/a612ddf4f7523cc9.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-parka-con-capucha-negro-l",
@@ -580,7 +718,7 @@
    "price": 800,
    "desc": "Acolchada y abrigadora · Capucha desmontable con broches · Forro interior de lana · Cierre completo · Bolsillos para mano · Puños ajustados",
    "photo": "fotos/a612ddf4f7523cc9.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-parka-con-capucha-negro-xl",
@@ -592,7 +730,7 @@
    "price": 800,
    "desc": "Acolchada y abrigadora · Capucha desmontable con broches · Forro interior de lana · Cierre completo · Bolsillos para mano · Puños ajustados",
    "photo": "fotos/a612ddf4f7523cc9.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-tipo-camisa-cafe-s",
@@ -604,7 +742,7 @@
    "price": 700,
    "desc": "Cálida y versátil · Tela tipo pana suave y cálida · Bolsillo interior (uno en cada lado) · Bolsillos en el pecho con solapa y botón · Bolsillos laterales · Cierre frontal con botones · Puños con botón",
    "photo": "fotos/2edf57b20625c133.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-tipo-camisa-cafe-m",
@@ -616,7 +754,7 @@
    "price": 700,
    "desc": "Cálida y versátil · Tela tipo pana suave y cálida · Bolsillo interior (uno en cada lado) · Bolsillos en el pecho con solapa y botón · Bolsillos laterales · Cierre frontal con botones · Puños con botón",
    "photo": "fotos/2edf57b20625c133.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-tipo-camisa-cafe-l",
@@ -640,7 +778,7 @@
    "price": 700,
    "desc": "Cálida y versátil · Tela tipo pana suave y cálida · Bolsillo interior (uno en cada lado) · Bolsillos en el pecho con solapa y botón · Bolsillos laterales · Cierre frontal con botones · Puños con botón",
    "photo": "fotos/2edf57b20625c133.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-tipo-camisa-negro-s",
@@ -652,7 +790,7 @@
    "price": 700,
    "desc": "Cálida y versátil · Tela suave y cálida · Forro interior térmico y suave · Bolsillo interior (uno en cada lado) · Bolsillos en el pecho con solapa y botón · Bolsillos laterales · Cierre frontal con botones · Puños con botón",
    "photo": "fotos/672c029aabb3e5dc.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-tipo-camisa-negro-m",
@@ -664,7 +802,7 @@
    "price": 700,
    "desc": "Cálida y versátil · Tela suave y cálida · Forro interior térmico y suave · Bolsillo interior (uno en cada lado) · Bolsillos en el pecho con solapa y botón · Bolsillos laterales · Cierre frontal con botones · Puños con botón",
    "photo": "fotos/672c029aabb3e5dc.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-tipo-camisa-negro-l",
@@ -688,7 +826,7 @@
    "price": 700,
    "desc": "Cálida y versátil · Tela suave y cálida · Forro interior térmico y suave · Bolsillo interior (uno en cada lado) · Bolsillos en el pecho con solapa y botón · Bolsillos laterales · Cierre frontal con botones · Puños con botón",
    "photo": "fotos/672c029aabb3e5dc.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-tipo-camisa-cafe-2xl",
@@ -700,7 +838,7 @@
    "price": 700,
    "desc": "Cálida y versátil · Tela tipo pana suave y cálida · Bolsillo interior (uno en cada lado) · Bolsillos en el pecho con solapa y botón · Bolsillos laterales · Cierre frontal con botones · Puños con botón",
    "photo": "fotos/2edf57b20625c133.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-tipo-camisa-negro-2xl",
@@ -712,7 +850,7 @@
    "price": 700,
    "desc": "Cálida y versátil · Tela suave y cálida · Forro interior térmico y suave · Bolsillo interior (uno en cada lado) · Bolsillos en el pecho con solapa y botón · Bolsillos laterales · Cierre frontal con botones · Puños con botón",
    "photo": "fotos/672c029aabb3e5dc.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-de-franela-ligera-tipo-camisa-negro-s",
@@ -724,7 +862,7 @@
    "price": 700,
    "desc": "Tela suave y ligera · Diseño clásico y versátil · Cuello clásico · Dos bolsillos frontales con solapa y botón · Detalle en mangas con botones",
    "photo": "fotos/672f347ac75a704e.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-de-franela-ligera-tipo-camisa-negro-m",
@@ -736,7 +874,7 @@
    "price": 700,
    "desc": "Tela suave y ligera · Diseño clásico y versátil · Cuello clásico · Dos bolsillos frontales con solapa y botón · Detalle en mangas con botones",
    "photo": "fotos/672f347ac75a704e.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-de-franela-ligera-tipo-camisa-negro-l",
@@ -760,7 +898,7 @@
    "price": 700,
    "desc": "Tela suave y ligera · Diseño clásico y versátil · Cuello clásico · Dos bolsillos frontales con solapa y botón · Detalle en mangas con botones",
    "photo": "fotos/672f347ac75a704e.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-de-franela-ligera-tipo-camisa-negro-2xl",
@@ -772,7 +910,7 @@
    "price": 700,
    "desc": "Tela suave y ligera · Diseño clásico y versátil · Cuello clásico · Dos bolsillos frontales con solapa y botón · Detalle en mangas con botones",
    "photo": "fotos/672f347ac75a704e.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-de-franela-con-borrega-cuadros-azul-marino-s",
@@ -784,7 +922,7 @@
    "price": 600,
    "desc": "Exterior de franela de alta calidad · Forro interior tipo borrega (térmico) · Interior suave y abrigador · 2 bolsillos en pecho con solapa y botón · Botones reforzados · Cuello clásico con estructura",
    "photo": "fotos/6c03a343591df825.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-de-franela-con-borrega-cuadros-azul-marino-m",
@@ -796,7 +934,7 @@
    "price": 600,
    "desc": "Exterior de franela de alta calidad · Forro interior tipo borrega (térmico) · Interior suave y abrigador · 2 bolsillos en pecho con solapa y botón · Botones reforzados · Cuello clásico con estructura",
    "photo": "fotos/6c03a343591df825.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-de-franela-con-borrega-cuadros-azul-marino-l",
@@ -820,7 +958,7 @@
    "price": 600,
    "desc": "Exterior de franela de alta calidad · Forro interior tipo borrega (térmico) · Interior suave y abrigador · 2 bolsillos en pecho con solapa y botón · Botones reforzados · Cuello clásico con estructura",
    "photo": "fotos/6c03a343591df825.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-de-franela-con-borrega-cuadros-azul-s",
@@ -832,7 +970,7 @@
    "price": 600,
    "desc": "Exterior de franela de alta calidad · Forro interior tipo borrega (térmico) · Interior suave y abrigador · 2 bolsillos en pecho con solapa y botón · Botones reforzados · Cuello clásico con estructura",
    "photo": "fotos/867e9fb388445fc4.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-de-franela-con-borrega-cuadros-azul-m",
@@ -844,7 +982,7 @@
    "price": 600,
    "desc": "Exterior de franela de alta calidad · Forro interior tipo borrega (térmico) · Interior suave y abrigador · 2 bolsillos en pecho con solapa y botón · Botones reforzados · Cuello clásico con estructura",
    "photo": "fotos/867e9fb388445fc4.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-de-franela-con-borrega-cuadros-azul-l",
@@ -868,7 +1006,7 @@
    "price": 600,
    "desc": "Exterior de franela de alta calidad · Forro interior tipo borrega (térmico) · Interior suave y abrigador · 2 bolsillos en pecho con solapa y botón · Botones reforzados · Cuello clásico con estructura",
    "photo": "fotos/867e9fb388445fc4.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-de-franela-con-borrega-cuadros-cafe-s",
@@ -880,7 +1018,7 @@
    "price": 600,
    "desc": "Exterior de franela de alta calidad · Forro interior tipo borrega (térmico) · Interior suave y abrigador · 2 bolsillos en pecho con solapa y botón · Botones reforzados · Cuello clásico con estructura",
    "photo": "fotos/df6b2f8b02ee205d.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-de-franela-con-borrega-cuadros-cafe-m",
@@ -892,7 +1030,7 @@
    "price": 600,
    "desc": "Exterior de franela de alta calidad · Forro interior tipo borrega (térmico) · Interior suave y abrigador · 2 bolsillos en pecho con solapa y botón · Botones reforzados · Cuello clásico con estructura",
    "photo": "fotos/df6b2f8b02ee205d.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-de-franela-con-borrega-cuadros-cafe-l",
@@ -916,7 +1054,7 @@
    "price": 600,
    "desc": "Exterior de franela de alta calidad · Forro interior tipo borrega (térmico) · Interior suave y abrigador · 2 bolsillos en pecho con solapa y botón · Botones reforzados · Cuello clásico con estructura",
    "photo": "fotos/df6b2f8b02ee205d.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-de-franela-con-borrega-cuadros-azul-marino-2xl",
@@ -928,7 +1066,7 @@
    "price": 600,
    "desc": "Exterior de franela de alta calidad · Forro interior tipo borrega (térmico) · Interior suave y abrigador · 2 bolsillos en pecho con solapa y botón · Botones reforzados · Cuello clásico con estructura",
    "photo": "fotos/6c03a343591df825.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-de-franela-con-borrega-cuadros-azul-2xl",
@@ -940,7 +1078,7 @@
    "price": 600,
    "desc": "Exterior de franela de alta calidad · Forro interior tipo borrega (térmico) · Interior suave y abrigador · 2 bolsillos en pecho con solapa y botón · Botones reforzados · Cuello clásico con estructura",
    "photo": "fotos/867e9fb388445fc4.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-de-franela-con-borrega-cuadros-cafe-2xl",
@@ -952,7 +1090,7 @@
    "price": 600,
    "desc": "Exterior de franela de alta calidad · Forro interior tipo borrega (térmico) · Interior suave y abrigador · 2 bolsillos en pecho con solapa y botón · Botones reforzados · Cuello clásico con estructura",
    "photo": "fotos/df6b2f8b02ee205d.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-de-neopreno-negro-s",
@@ -964,7 +1102,7 @@
    "price": 650,
    "desc": "Cálida, ligera y funcional · Tela de neopreno resistente al agua · Forro interior térmico y suave · Cuello alto con protección · Bolsillo en el pecho y bolsillos laterales con cierre · Ajuste inferior con elástico",
    "photo": "fotos/ca99e797e79d1a64.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-de-neopreno-negro-m",
@@ -976,7 +1114,7 @@
    "price": 650,
    "desc": "Cálida, ligera y funcional · Tela de neopreno resistente al agua · Forro interior térmico y suave · Cuello alto con protección · Bolsillo en el pecho y bolsillos laterales con cierre · Ajuste inferior con elástico",
    "photo": "fotos/ca99e797e79d1a64.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-de-neopreno-negro-l",
@@ -1000,7 +1138,7 @@
    "price": 650,
    "desc": "Cálida, ligera y funcional · Tela de neopreno resistente al agua · Forro interior térmico y suave · Cuello alto con protección · Bolsillo en el pecho y bolsillos laterales con cierre · Ajuste inferior con elástico",
    "photo": "fotos/ca99e797e79d1a64.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-de-neopreno-negro-2xl",
@@ -1012,7 +1150,7 @@
    "price": 650,
    "desc": "Cálida, ligera y funcional · Tela de neopreno resistente al agua · Forro interior térmico y suave · Cuello alto con protección · Bolsillo en el pecho y bolsillos laterales con cierre · Ajuste inferior con elástico",
    "photo": "fotos/ca99e797e79d1a64.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-de-pana-con-forro-borrega-cafe-s",
@@ -1024,7 +1162,7 @@
    "price": 650,
    "desc": "Cálida, clásica y resistente · Tela exterior de pana · Forro interior y cuello tipo borrega · Bolsillos en pecho con solapa y botón · Bolsillos laterales · Botones decorativos · Puños con botón",
    "photo": "fotos/80211affa3516ba8.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-de-pana-con-forro-borrega-cafe-m",
@@ -1036,7 +1174,7 @@
    "price": 650,
    "desc": "Cálida, clásica y resistente · Tela exterior de pana · Forro interior y cuello tipo borrega · Bolsillos en pecho con solapa y botón · Bolsillos laterales · Botones decorativos · Puños con botón",
    "photo": "fotos/80211affa3516ba8.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-de-pana-con-forro-borrega-cafe-l",
@@ -1060,7 +1198,7 @@
    "price": 650,
    "desc": "Cálida, clásica y resistente · Tela exterior de pana · Forro interior y cuello tipo borrega · Bolsillos en pecho con solapa y botón · Bolsillos laterales · Botones decorativos · Puños con botón",
    "photo": "fotos/80211affa3516ba8.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-de-pana-con-forro-borrega-negro-s",
@@ -1072,7 +1210,7 @@
    "price": 650,
    "desc": "Cálida, clásica y resistente · Tela exterior de pana · Forro interior y cuello tipo borrega · Bolsillos en pecho con solapa y botón · Bolsillos laterales · Botones decorativos · Puños con botón",
    "photo": "fotos/5dfc1af19e90ab78.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-de-pana-con-forro-borrega-negro-m",
@@ -1084,7 +1222,7 @@
    "price": 650,
    "desc": "Cálida, clásica y resistente · Tela exterior de pana · Forro interior y cuello tipo borrega · Bolsillos en pecho con solapa y botón · Bolsillos laterales · Botones decorativos · Puños con botón",
    "photo": "fotos/5dfc1af19e90ab78.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-de-pana-con-forro-borrega-negro-l",
@@ -1108,7 +1246,7 @@
    "price": 650,
    "desc": "Cálida, clásica y resistente · Tela exterior de pana · Forro interior y cuello tipo borrega · Bolsillos en pecho con solapa y botón · Bolsillos laterales · Botones decorativos · Puños con botón",
    "photo": "fotos/5dfc1af19e90ab78.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-de-pana-con-forro-borrega-cafe-2xl",
@@ -1120,7 +1258,7 @@
    "price": 650,
    "desc": "Cálida, clásica y resistente · Tela exterior de pana · Forro interior y cuello tipo borrega · Bolsillos en pecho con solapa y botón · Bolsillos laterales · Botones decorativos · Puños con botón",
    "photo": "fotos/80211affa3516ba8.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "chamarra-de-pana-con-forro-borrega-negro-2xl",
@@ -1132,7 +1270,7 @@
    "price": 650,
    "desc": "Cálida, clásica y resistente · Tela exterior de pana · Forro interior y cuello tipo borrega · Bolsillos en pecho con solapa y botón · Bolsillos laterales · Botones decorativos · Puños con botón",
    "photo": "fotos/5dfc1af19e90ab78.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "sudadera-original-deluxe-negro-xs",
@@ -1144,7 +1282,7 @@
    "price": 550,
    "desc": "Forro interior tipo borrega · Capucha con cordones · Cierre completo · Bolsillos tipo canguro · Puños y cintura de resorte",
    "photo": "fotos/e1eb4a6454836122.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "sudadera-original-deluxe-negro-s",
@@ -1156,7 +1294,7 @@
    "price": 550,
    "desc": "Forro interior tipo borrega · Capucha con cordones · Cierre completo · Bolsillos tipo canguro · Puños y cintura de resorte",
    "photo": "fotos/e1eb4a6454836122.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "sudadera-original-deluxe-negro-m",
@@ -1168,7 +1306,7 @@
    "price": 550,
    "desc": "Forro interior tipo borrega · Capucha con cordones · Cierre completo · Bolsillos tipo canguro · Puños y cintura de resorte",
    "photo": "fotos/e1eb4a6454836122.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "sudadera-original-deluxe-negro-l",
@@ -1180,7 +1318,7 @@
    "price": 550,
    "desc": "Forro interior tipo borrega · Capucha con cordones · Cierre completo · Bolsillos tipo canguro · Puños y cintura de resorte",
    "photo": "fotos/e1eb4a6454836122.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "sudadera-original-deluxe-negro-xl",
@@ -1192,7 +1330,7 @@
    "price": 550,
    "desc": "Forro interior tipo borrega · Capucha con cordones · Cierre completo · Bolsillos tipo canguro · Puños y cintura de resorte",
    "photo": "fotos/e1eb4a6454836122.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "sudadera-original-deluxe-negro-2xl",
@@ -1204,7 +1342,7 @@
    "price": 600,
    "desc": "Forro interior tipo borrega · Capucha con cordones · Cierre completo · Bolsillos tipo canguro · Puños y cintura de resorte",
    "photo": "fotos/e1eb4a6454836122.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "sudadera-original-deluxe-negro-3xl",
@@ -1216,7 +1354,7 @@
    "price": 600,
    "desc": "Forro interior tipo borrega · Capucha con cordones · Cierre completo · Bolsillos tipo canguro · Puños y cintura de resorte",
    "photo": "fotos/e1eb4a6454836122.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "sudadera-original-deluxe-azul-marino-xs",
@@ -1228,7 +1366,7 @@
    "price": 550,
    "desc": "Forro interior tipo borrega · Capucha con cordones · Cierre completo · Bolsillos tipo canguro · Puños y cintura de resorte",
    "photo": "fotos/e1eb4a6454836122.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "sudadera-original-deluxe-azul-marino-s",
@@ -1240,7 +1378,7 @@
    "price": 550,
    "desc": "Forro interior tipo borrega · Capucha con cordones · Cierre completo · Bolsillos tipo canguro · Puños y cintura de resorte",
    "photo": "fotos/e1eb4a6454836122.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "sudadera-original-deluxe-azul-marino-m",
@@ -1252,7 +1390,7 @@
    "price": 550,
    "desc": "Forro interior tipo borrega · Capucha con cordones · Cierre completo · Bolsillos tipo canguro · Puños y cintura de resorte",
    "photo": "fotos/e1eb4a6454836122.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "sudadera-original-deluxe-azul-marino-l",
@@ -1264,7 +1402,7 @@
    "price": 550,
    "desc": "Forro interior tipo borrega · Capucha con cordones · Cierre completo · Bolsillos tipo canguro · Puños y cintura de resorte",
    "photo": "fotos/e1eb4a6454836122.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "sudadera-original-deluxe-azul-marino-xl",
@@ -1276,7 +1414,7 @@
    "price": 550,
    "desc": "Forro interior tipo borrega · Capucha con cordones · Cierre completo · Bolsillos tipo canguro · Puños y cintura de resorte",
    "photo": "fotos/e1eb4a6454836122.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "sudadera-original-deluxe-azul-marino-2xl",
@@ -1288,7 +1426,7 @@
    "price": 600,
    "desc": "Forro interior tipo borrega · Capucha con cordones · Cierre completo · Bolsillos tipo canguro · Puños y cintura de resorte",
    "photo": "fotos/e1eb4a6454836122.jpg",
-   "stock": 0
+   "stock": 3
   },
   {
    "id": "sudadera-original-deluxe-azul-marino-3xl",
@@ -1300,7 +1438,7 @@
    "price": 600,
    "desc": "Forro interior tipo borrega · Capucha con cordones · Cierre completo · Bolsillos tipo canguro · Puños y cintura de resorte",
    "photo": "fotos/e1eb4a6454836122.jpg",
-   "stock": 0
+   "stock": 3
   }
  ]
 }

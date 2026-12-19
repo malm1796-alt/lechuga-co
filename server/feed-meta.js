@@ -7,7 +7,7 @@ const path = require("node:path");
 
 const DOCS = path.resolve(__dirname, "..", "docs");
 const SITE = "https://malm1796-alt.github.io/lechuga-co/";
-const SIZE_RE = /-(xs|s|m|l|xl|2xl|xxl|3xl)$/;
+const SIZE_RE = /-(xs|s|m|l|xl|2xl|xxl|3xl)$/i;
 const csv = v => `"${String(v ?? "").replace(/"/g, '""').replace(/\s*\n\s*/g, " ")}"`;
 
 function writeMetaFeed() {
