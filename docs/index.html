@@ -217,6 +217,43 @@ img[data-cut].ok{opacity:1}
 .contact h3{font-size:var(--t-lg);font-weight:500}
 .contact .tel{font-size:var(--t-xl);font-weight:300;user-select:all}
 @media (max-width:760px){.contact{grid-template-columns:minmax(0,1fr);row-gap:var(--s6)}}
+/* cómo llegar: mapa con tres pasos (docs/llegar/mapa.js) */
+como-llegar{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s7);align-items:center}
+.ll-mapa{position:relative;aspect-ratio:4/5;max-height:min(760px,78svh);width:100%;overflow:hidden;background:var(--color-ground-2);border:1px solid var(--color-rule-2);border-radius:var(--radius)}
+.ll-mapa svg,.ll-mapa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ll-mapa svg{opacity:0;transition:opacity 600ms var(--ease)}
+.ll-mapa svg.on{opacity:1}
+.ll-lado{display:grid;gap:var(--s5);min-width:0}
+.ll-pasos{list-style:none;margin:0;padding:0}
+.ll-pasos button{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s4);width:100%;text-align:left;padding:var(--s5) 0;border-top:1px solid var(--color-rule-2);color:var(--color-ink-2);transition:color var(--dur) var(--ease)}
+.ll-pasos button:hover,.ll-pasos [aria-current=step]{color:var(--color-ink)}
+.ll-n{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--color-rule-2);font-weight:600;font-size:var(--t-sm);transition:background-color var(--dur) var(--ease)}
+.ll-pasos [aria-current=step] .ll-n{background:var(--color-gold);border-color:var(--color-gold);color:var(--color-on-gold)}
+.ll-pasos b{display:block;font-size:var(--t-lg);font-weight:500;line-height:1.35}
+.ll-d{display:block;font-size:var(--t-sm);color:var(--color-ink-2);margin-top:var(--s1)}
+.ll-pasos i{position:absolute;inset:-1px 0 auto;height:2px;background:var(--color-gold);transform:scaleX(0);transform-origin:left}
+.ll-pasos [aria-current=step] i{transform:scaleX(1)}
+.ll-mapa .pin,.ll-mapa .halo,.ll-mapa .onda{transform-box:fill-box;transform-origin:50% 100%}
+.ll-mapa .halo,.ll-mapa .onda{transform-origin:50% 50%;opacity:0}
+.ll-mapa .traza{stroke-dasharray:1;stroke-dashoffset:0}
+como-llegar[data-paso="1"] .traza{stroke-dashoffset:1}
+como-llegar[data-paso="1"] .punta{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+.ll-mapa .pin{animation:ll-pin 1.6s ease-in-out infinite alternate}
+.ll-mapa .onda{animation:ll-onda 1.8s ease-out infinite}
+como-llegar[data-paso="2"] .halo{animation:ll-halo 1.8s ease-out 2.4s infinite}
+como-llegar[data-paso="2"] .traza{animation:ll-traza 1.6s 1.1s var(--ease) backwards}
+como-llegar[data-paso="2"] .punta{animation:ll-sale 300ms 2.3s backwards}
+como-llegar[data-paso="1"] .pasillo{animation:ll-luz 1.3s ease-in-out infinite alternate}
+como-llegar[data-solo] [aria-current=step] i{animation:ll-barra 5.2s linear}}
+@keyframes ll-pin{to{transform:translateY(-10px)}}
+@keyframes ll-onda{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(3)}}
+@keyframes ll-halo{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.5,1.9)}}
+@keyframes ll-traza{from{stroke-dashoffset:1}}
+@keyframes ll-sale{from{opacity:0}}
+@keyframes ll-luz{to{opacity:.55}}
+@keyframes ll-barra{from{transform:scaleX(0)}}
+@media (max-width:900px){como-llegar{grid-template-columns:minmax(0,1fr);gap:var(--s5)}.ll-pasos button{padding:var(--s4) 0}}
 footer{margin-top:var(--s10);border-top:1px solid var(--color-rule);color:var(--color-ink-2);font-size:var(--t-sm)}
 .foot{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:var(--gap);padding-block:var(--s8) var(--s6)}
 .foot h3{font-size:var(--t-sm);font-weight:500;margin-bottom:var(--s3);color:var(--color-ink)}
@@ -413,13 +450,14 @@ function render(){
       <div class="about-more"><img src="marca/sello.png" alt="Lechuga &amp; Co., desde 1990, American Clothing" loading="lazy">
       <p>Nuestra colección va desde las prendas Original Deluxe, ligeras y elegantes, hasta sudaderas y chamarras sencillas para el uso diario. Destacan nuestras chamarras de piel de borrego hechas en León, Guanajuato.</p>
       <p>Vendemos al menudeo y también atendemos a empresas y al sector industrial, con prendas adaptadas a cada necesidad.</p></div></section>
+    <section class="wrap sect" id="llegar"><div class="sect-top"><h2 class="sect-h">Cómo llegar</h2><p class="note">Centro Comercial El Pasito, pasillo 2A, local 5</p></div><como-llegar></como-llegar></section>
     <section class="wrap sect" id="contacto"><div class="sect-top"><h2 class="sect-h">Contacto</h2></div><div class="contact">
       <div><h3>WhatsApp</h3>${st.phone?`<span class="tel">${esc(st.phone)}</span><a class="btn wa" href="${esc(wa(`Hola ${st.name} 👋 Tengo una pregunta.`))}" target="_blank" rel="noopener">Escríbenos</a>`:'<span class="note">Pronto publicaremos nuestro número.</span>'}</div>
       <div><h3>Empresas</h3><span class="note">Uniformes y pedidos por caja para empresas e industria. Pide tu cotización por WhatsApp.</span></div>
       <div><h3>Dónde estamos</h3><span class="note">Juárez y 27, Centro Comercial El Pasito, pasillo 2A, local 5, ${esc(st.city||"México")}.<br>Lunes a sábado de 10 am a 7 pm, domingo de 10 am a 3 pm. En diciembre abrimos desde las 9 am.<br>Envío a domicilio en la ciudad de Chihuahua.</span></div></div></section>
   </main>
   <footer><div class="wrap foot"><div><a class="brand" href="#inicio">${MTN}<span>Lechuga &amp; Co.</span></a><p style="margin-top:var(--s4)">Ropa y básicos de temporada desde 1990.<br>${esc(st.city||"")}</p></div>
-    <div><h3>Explora</h3><nav aria-label="Explora"><a href="#coleccion">Colección ${esc(featured)}</a>${!sl&&pr?'<a href="#promocion">Promociones</a>':""}<a href="modelos/">Todos los modelos</a><a href="#nosotros">Nosotros</a><a href="catalogo-lechuga.pdf?v=${C.publishedAt||""}" target="_blank" rel="noopener">Catálogo en PDF</a></nav></div>
+    <div><h3>Explora</h3><nav aria-label="Explora"><a href="#coleccion">Colección ${esc(featured)}</a>${!sl&&pr?'<a href="#promocion">Promociones</a>':""}<a href="modelos/">Todos los modelos</a><a href="#nosotros">Nosotros</a><a href="#llegar">Cómo llegar</a><a href="catalogo-lechuga.pdf?v=${C.publishedAt||""}" target="_blank" rel="noopener">Catálogo en PDF</a></nav></div>
     <div><h3>Atención</h3><nav aria-label="Atención">${st.phone?`<a href="${esc(wa("Hola 👋"))}" target="_blank" rel="noopener">WhatsApp</a>`:""}<a href="#" data-act="reg">Registro de clientes</a><a href="#" data-act="priv">Aviso de privacidad</a></nav></div></div>
     <div class="wrap legal">© ${new Date().getFullYear()} Lechuga &amp; Co.${C.publishedAt?` Catálogo actualizado el ${new Date(C.publishedAt).toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric"})}. Existencias sujetas a disponibilidad.`:""}</div></footer>`;
   h+=sheetHTML(all)+bagHTML()+regHTML()+privHTML();
@@ -603,5 +641,6 @@ Promise.all([
   render();
 });
 </script>
+<script src="llegar/mapa.js?v=1" defer></script>
 </body>
 </html>

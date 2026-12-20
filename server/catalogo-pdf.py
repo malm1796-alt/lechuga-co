@@ -1,6 +1,7 @@
 # Catálogo en PDF con todos los modelos publicados en la tienda (docs/catalogo.json).
 # Uso: python server\catalogo-pdf.py  -> genera docs/catalogo-lechuga.pdf (necesita Microsoft Edge).
 import json, re, os, html, subprocess, tempfile, pathlib, collections, time
+import croquis
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
@@ -131,7 +132,7 @@ contact = f'''<section class="page cover end">
     <div class="rule"></div>
     <dl>
       <dt>WhatsApp</dt><dd>614 138 3986<br><small>wa.me/526141383986</small></dd>
-      <dt>Tienda</dt><dd>Calle Juárez y 27, El Pasito<br>Pasillo 2A, Local 5 · Chihuahua, Chih.</dd>
+      <dt>Tienda</dt><dd>Juárez y 27, Centro Comercial El Pasito<br>Pasillo 2A, Local 5 · Chihuahua, Chih.</dd>
       <dt>En línea</dt><dd>malm1796-alt.github.io/lechuga-co</dd>
       <dt>Redes</dt><dd>facebook.com/lechugandco · instagram.com/lechuga.co</dd>
     </dl>
@@ -139,7 +140,18 @@ contact = f'''<section class="page cover end">
   </div>
 </section>'''
 
+llegar = f'''<section class="page body llegar">
+  <header><img src="{uri(LOGO.with_name('logo-montanas-oscuro.png'))}" alt=""><span>Centro Comercial El Pasito</span></header>
+  <h2>Cómo llegar</h2>
+  <svg viewBox="-230 45 1540 662" preserveAspectRatio="xMidYMid slice" style="height:80mm">{croquis.calles(croquis.CLARO)}</svg>
+  <svg viewBox="0 0 1830 1290" style="height:131mm">{croquis.dentro(croquis.CLARO, 1830)}</svg>
+  <div class="pasos"><div><i>1</i><span>Llega a <b>Juárez y 27</b> y entra por la avenida Juárez</span></div><div><i>2</i><span>Toma el <b>pasillo 2</b>, el tercero contando desde la 27</span></div><div><i>3</i><span><b>Local 5</b>, a mano derecha, entre los cruces A y B</span></div><a href="https://www.google.com/maps/search/?api=1&amp;query=28.6441152%2C-106.0696366"><img src="{croquis.qr()}" alt="">Google Maps</a></div>
+  <footer><span>WhatsApp 614 138 3986 · Mapa © colaboradores de OpenStreetMap</span><span>{len(pages)+2}</span></footer>
+</section>'''
+
 CSS = '''
+.llegar h2{margin:4mm 0 3mm}.llegar svg{display:block;width:186mm;border-radius:1.5mm;margin-bottom:4mm;background:#f4f1ea;border:.3mm solid var(--rule);font-family:Montserrat,sans-serif}
+.pasos{display:grid;grid-template-columns:1fr 1fr 1fr 20mm;gap:5mm;font-size:9pt;line-height:1.4}.pasos div{display:flex;gap:2.5mm}.pasos i{flex:none;width:7mm;height:7mm;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-style:normal;font-weight:600}.pasos b{font-weight:600}.pasos a{font-size:6.5pt;text-align:center;color:var(--ink2);text-decoration:none}.pasos a img{width:20mm;display:block}
 @page{size:A4;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--navy:#0d151d;--navy2:#16222e;--paper:#f4f1ea;--paper2:#e9e4d9;--ink:#14202b;--ink2:#4a5560;--gold:#d5a64b;--gold-dk:#8a6420;--rule:#d8d1c3}
@@ -191,8 +203,8 @@ li:before{content:"";position:absolute;left:0;top:1.6mm;width:1.4mm;height:1.4mm
 footer{display:flex;justify-content:space-between;border-top:.3mm solid var(--rule);padding:3mm 0 6mm;margin-top:auto}
 '''
 doc = f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Catálogo Lechuga &amp; Co. Otoño-Invierno 2026</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
-<style>{CSS}</style></head><body>{cover}{"".join(pages)}{contact}</body></html>'''
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>{CSS}</style></head><body>{cover}{"".join(pages)}{llegar}{contact}</body></html>'''
 
 tmp = ROOT / "data" / "catalogo-pdf.html"
 tmp.write_text(doc, encoding="utf-8")
@@ -206,4 +218,4 @@ while not (NEW.exists() and NEW.read_bytes()[-32:].rstrip().endswith(b"%%EOF")):
     if time.time() > limit: raise SystemExit("Edge no terminó de generar el PDF")
     time.sleep(0.3)
 OUT.write_bytes(NEW.read_bytes())
-print(f"{OUT} ({len(names)} modelos, {len(pages)+2} páginas)")
+print(f"{OUT} ({len(names)} modelos, {len(pages)+3} páginas)")
