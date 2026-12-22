@@ -1,5 +1,5 @@
 {
- "publishedAt": 1797949858093,
+ "publishedAt": 1797950243661,
  "settings": {
   "name": "Lechuga & Co.",
   "tagline": "American Clothing desde 1990",
@@ -1211,66 +1211,6 @@
    "desc": "Exterior de franela de alta calidad · Forro interior tipo borrega (térmico) · Interior suave y abrigador · 2 bolsillos en pecho con solapa y botón · Botones reforzados · Cuello clásico con estructura",
    "photo": "fotos/df6b2f8b02ee205d.jpg",
    "stock": 3
-  },
-  {
-   "id": "chamarra-de-neopreno-negro-s",
-   "name": "Chamarra de Neopreno",
-   "category": "Chamarras",
-   "season": "Otoño-Invierno 2026",
-   "size": "S",
-   "color": "Negro",
-   "price": 650,
-   "desc": "Cálida, ligera y funcional · Tela de neopreno resistente al agua · Forro interior térmico y suave · Cuello alto con protección · Bolsillo en el pecho y bolsillos laterales con cierre · Ajuste inferior con elástico",
-   "photo": "fotos/ca99e797e79d1a64.jpg",
-   "stock": 0
-  },
-  {
-   "id": "chamarra-de-neopreno-negro-m",
-   "name": "Chamarra de Neopreno",
-   "category": "Chamarras",
-   "season": "Otoño-Invierno 2026",
-   "size": "M",
-   "color": "Negro",
-   "price": 650,
-   "desc": "Cálida, ligera y funcional · Tela de neopreno resistente al agua · Forro interior térmico y suave · Cuello alto con protección · Bolsillo en el pecho y bolsillos laterales con cierre · Ajuste inferior con elástico",
-   "photo": "fotos/ca99e797e79d1a64.jpg",
-   "stock": 0
-  },
-  {
-   "id": "chamarra-de-neopreno-negro-l",
-   "name": "Chamarra de Neopreno",
-   "category": "Chamarras",
-   "season": "Otoño-Invierno 2026",
-   "size": "L",
-   "color": "Negro",
-   "price": 650,
-   "desc": "Cálida, ligera y funcional · Tela de neopreno resistente al agua · Forro interior térmico y suave · Cuello alto con protección · Bolsillo en el pecho y bolsillos laterales con cierre · Ajuste inferior con elástico",
-   "photo": "fotos/ca99e797e79d1a64.jpg",
-   "stock": 0
-  },
-  {
-   "id": "chamarra-de-neopreno-negro-xl",
-   "name": "Chamarra de Neopreno",
-   "category": "Chamarras",
-   "season": "Otoño-Invierno 2026",
-   "size": "XL",
-   "color": "Negro",
-   "price": 650,
-   "desc": "Cálida, ligera y funcional · Tela de neopreno resistente al agua · Forro interior térmico y suave · Cuello alto con protección · Bolsillo en el pecho y bolsillos laterales con cierre · Ajuste inferior con elástico",
-   "photo": "fotos/ca99e797e79d1a64.jpg",
-   "stock": 0
-  },
-  {
-   "id": "chamarra-de-neopreno-negro-2xl",
-   "name": "Chamarra de Neopreno",
-   "category": "Chamarras",
-   "season": "Otoño-Invierno 2026",
-   "size": "2XL",
-   "color": "Negro",
-   "price": 650,
-   "desc": "Cálida, ligera y funcional · Tela de neopreno resistente al agua · Forro interior térmico y suave · Cuello alto con protección · Bolsillo en el pecho y bolsillos laterales con cierre · Ajuste inferior con elástico",
-   "photo": "fotos/ca99e797e79d1a64.jpg",
-   "stock": 0
   },
   {
    "id": "chamarra-de-pana-con-forro-borrega-cafe-s",
