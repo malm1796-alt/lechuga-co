@@ -362,8 +362,11 @@ function groups(){
     if(!c.photo&&it.photo)c.photo=it.photo;m.price=Math.min(m.price,it.price);
   }
   // Las prendas sin piezas también se muestran (con foto y precio) para preguntar disponibilidad por WhatsApp.
-  return [...g.values()].map(m=>{m.colors.sort((a,b)=>(b.stock>0)-(a.stock>0));m.photo=(m.colors.find(c=>c.photo)||{}).photo||"";return m}).sort((a,b)=>(b.stock>0)-(a.stock>0));
+  return [...g.values()].map(m=>{m.colors.sort((a,b)=>(b.stock>0)-(a.stock>0));m.photo=(m.colors.find(c=>c.photo)||{}).photo||"";return m}).sort((a,b)=>(b.stock>0)-(a.stock>0)||prio(a)-prio(b));
 }
+// Modelos que el dueño quiere al frente (22 dic 2026): primero estos, luego el resto.
+const PRIO=["Chamarra Casual Original Deluxe","Chamarra de Pana con Forro Borrega","Chamarra Acolchada"];
+const prio=m=>{const i=PRIO.indexOf(m.name);return i<0?99:i};
 const colorOf=m=>m.colors.find(c=>c.color===U.color)||m.colors[0];
 const pic=(m,alt=true)=>m.photo?`<img data-cut src="${esc(m.photo)}" alt="${alt?esc(m.name+(m.color?", "+m.color:"")):""}" loading="lazy">`:`<div class="noimg">${MTN}<span>${esc(m.name)}</span></div>`;
 // La descripción trae «característica · característica · Talla M: largo 71 cm, pecho 122 cm».
