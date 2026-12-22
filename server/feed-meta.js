@@ -15,10 +15,11 @@ function writeMetaFeed() {
   const groups = new Map();
   for (const it of cat.items) {
     const id = it.id.replace(SIZE_RE, "");
-    if (!groups.has(id)) groups.set(id, { id, first: it.id, name: it.name, color: it.color, price: it.price, desc: it.desc, photo: it.photo, sizes: [] });
+    if (!groups.has(id)) groups.set(id, { id, first: it.id, name: it.name, color: it.color, price: it.price, desc: it.desc, photo: it.photo, sizes: [], stock: 0 });
     const g = groups.get(id);
     if (it.size && !g.sizes.includes(it.size)) g.sizes.push(it.size);
     if (!g.photo && it.photo) g.photo = it.photo;
+    g.stock += Number(it.stock) || 0;
   }
   const head = ["id", "title", "description", "availability", "condition", "price", "link", "image_link", "additional_image_link", "brand", "color", "item_group_id", "google_product_category"];
   const rows = [head.join(",")];
@@ -30,7 +31,8 @@ function writeMetaFeed() {
     const img = own ? SITE + "catalogo-meta/" + g.id + ".jpg" : SITE + g.photo;
     const title = `${g.name}${g.color ? " " + g.color : ""}`.slice(0, 150);
     const desc = `${g.desc || g.name}. Tallas: ${g.sizes.join(", ")}. Pregunta disponibilidad por WhatsApp. Estamos en El Pasito, pasillo 2A, Chihuahua.`;
-    rows.push([g.id, title, desc, "in stock", "new", `${Number(g.price).toFixed(2)} MXN`, `${SITE}#p-${g.first}`, img, own && !same ? SITE + g.photo : "",
+    // Sin piezas en ninguna talla = agotada (así Meta deja de anunciarla).
+    rows.push([g.id, title, desc, g.stock > 0 ? "in stock" : "out of stock", "new", `${Number(g.price).toFixed(2)} MXN`, `${SITE}#p-${g.first}`, img, own && !same ? SITE + g.photo : "",
       cat.settings?.name || "Lechuga & Co.", g.color, g.name, "Apparel & Accessories > Clothing > Outerwear"].map(csv).join(","));
   }
   fs.writeFileSync(path.join(DOCS, "catalogo-meta.csv"), rows.join("\n") + "\n");
