@@ -15,8 +15,10 @@ st = cat["settings"]
 idx = open(DOCS / "index.html", encoding="utf-8").read()
 CATF = dict(re.findall(r'"([^"|]+\|[^"]+)":"([a-z0-9-]+)"', idx[idx.index("const CATF="):idx.index("const catPic")]))
 
-ORDER = ["Chamarra Parka con Capucha", "Chamarra Impermeable", "Chamarra Cascada Retro", "Chamarra de Pana con Forro Borrega",
-         "Chamarra Tipo Camisa", "Chamarra de Franela Ligera Tipo Camisa", "Chamarra Acolchada", "Chamarra de Neopreno",
+# Primero los modelos que el dueño quiere al frente (22 dic 2026).
+ORDER = ["Chamarra Casual Original Deluxe", "Chamarra de Pana con Forro Borrega", "Chamarra Acolchada",
+         "Chamarra Parka con Capucha", "Chamarra Impermeable", "Chamarra Cascada Retro",
+         "Chamarra Tipo Camisa", "Chamarra de Franela Ligera Tipo Camisa", "Chamarra de Neopreno",
          "Chamarra Bomber", "Sudadera Original Deluxe", "Chamarra de Franela con Borrega", "Camisa de Franela Ligera"]
 SWATCH = {"negro": "#111", "cafe": "#6b4a33", "verde olivo": "#5d6150", "azul marino": "#1d2a4d", "cuadros gris": "#6f7377",
           "cuadros cafe": "#7a5a3e", "cuadros azul": "#3b5578", "cuadros azul marino": "#1d2a4d", "cuadros negro y blanco": "#555"}
@@ -30,7 +32,9 @@ for it in cat["items"]:
     m = models.setdefault(it["name"], {"name": it["name"], "cat": it["category"], "desc": it["desc"], "colors": collections.OrderedDict()})
     c = m["colors"].setdefault(it["color"], {"sizes": {}, "photo": it["photo"]})
     c["sizes"][it["size"]] = it["price"]
-names = [n for n in ORDER if n in models] + [n for n in models if n not in ORDER]
+# Un modelo sin piezas en ninguna talla ni color (agotado) no sale en el catálogo.
+stocked = {it["name"] for it in cat["items"] if it.get("stock", 0) > 0}
+names = [n for n in ORDER if n in models and n in stocked] + [n for n in models if n not in ORDER and n in stocked]
 
 # Fotos de color que no tienen versión de catálogo (recortadas de los círculos del diseño).
 THUMB = {"Chamarra Cascada Retro|Cuadros café": "cascada-retro-cafe", "Chamarra Cascada Retro|Cuadros azul": "cascada-retro-azul"}
@@ -59,7 +63,9 @@ def small(path, w=760):
     return out.resolve().as_uri()
 
 def photo_of(name, color, c):
-    return small(pathlib.Path(_photo_of(name, color, c).replace("file:///", "")))
+    u = _photo_of(name, color, c)
+    if not u: return ""  # color sin foto (p. ej. recién agregado): la tarjeta sale sin imagen en vez de romper el PDF
+    return small(pathlib.Path(u.replace("file:///", "")))
 
 def _photo_of(name, color, c):
     d = DESIGN.get(f"{name}|{color}")
