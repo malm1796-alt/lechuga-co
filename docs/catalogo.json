@@ -1,5 +1,5 @@
 {
- "publishedAt": 1797719218844,
+ "publishedAt": 1797949858093,
  "settings": {
   "name": "Lechuga & Co.",
   "tagline": "American Clothing desde 1990",
@@ -94,6 +94,66 @@
    "price": 350,
    "desc": "Tela suave y ligera · Diseño clásico y versátil · Cuello clásico · Dos bolsillos frontales con solapa y botón · Puño con botón",
    "photo": "fotos/fa190b074c5cd1f7.jpg",
+   "stock": 3
+  },
+  {
+   "id": "mx8979kzgnrfm",
+   "name": "Camisa de Franela Ligera",
+   "category": "Camisas de franela",
+   "season": "Otoño-Invierno 2026",
+   "size": "S",
+   "color": "Azul",
+   "price": 350,
+   "desc": "Tela suave y ligera · Diseño clásico y versátil · Cuello clásico · Dos bolsillos frontales con solapa y botón · Puño con botón",
+   "photo": "",
+   "stock": 3
+  },
+  {
+   "id": "mx8979kzb83yh",
+   "name": "Camisa de Franela Ligera",
+   "category": "Camisas de franela",
+   "season": "Otoño-Invierno 2026",
+   "size": "M",
+   "color": "Azul",
+   "price": 350,
+   "desc": "Tela suave y ligera · Diseño clásico y versátil · Cuello clásico · Dos bolsillos frontales con solapa y botón · Puño con botón",
+   "photo": "",
+   "stock": 3
+  },
+  {
+   "id": "mx8979kzahp98",
+   "name": "Camisa de Franela Ligera",
+   "category": "Camisas de franela",
+   "season": "Otoño-Invierno 2026",
+   "size": "L",
+   "color": "Azul",
+   "price": 350,
+   "desc": "Tela suave y ligera · Diseño clásico y versátil · Cuello clásico · Dos bolsillos frontales con solapa y botón · Puño con botón",
+   "photo": "",
+   "stock": 3
+  },
+  {
+   "id": "mx8979kzlzwf9",
+   "name": "Camisa de Franela Ligera",
+   "category": "Camisas de franela",
+   "season": "Otoño-Invierno 2026",
+   "size": "XL",
+   "color": "Azul",
+   "price": 350,
+   "desc": "Tela suave y ligera · Diseño clásico y versátil · Cuello clásico · Dos bolsillos frontales con solapa y botón · Puño con botón",
+   "photo": "",
+   "stock": 3
+  },
+  {
+   "id": "mx8979kz2uk5r",
+   "name": "Camisa de Franela Ligera",
+   "category": "Camisas de franela",
+   "season": "Otoño-Invierno 2026",
+   "size": "2XL",
+   "color": "Azul",
+   "price": 350,
+   "desc": "Tela suave y ligera · Diseño clásico y versátil · Cuello clásico · Dos bolsillos frontales con solapa y botón · Puño con botón",
+   "photo": "",
    "stock": 3
   },
   {
@@ -913,6 +973,66 @@
    "stock": 3
   },
   {
+   "id": "mx88tqwnghyxg",
+   "name": "Chamarra de Franela Ligera Tipo Camisa",
+   "category": "Chamarras",
+   "season": "Otoño-Invierno 2026",
+   "size": "S",
+   "color": "Crema",
+   "price": 700,
+   "desc": "Tela suave y ligera · Diseño clásico y versátil · Cuello clásico · Dos bolsillos frontales con solapa y botón · Detalle en mangas con botones",
+   "photo": "",
+   "stock": 3
+  },
+  {
+   "id": "mx88tqwn8iw7j",
+   "name": "Chamarra de Franela Ligera Tipo Camisa",
+   "category": "Chamarras",
+   "season": "Otoño-Invierno 2026",
+   "size": "M",
+   "color": "Crema",
+   "price": 700,
+   "desc": "Tela suave y ligera · Diseño clásico y versátil · Cuello clásico · Dos bolsillos frontales con solapa y botón · Detalle en mangas con botones",
+   "photo": "",
+   "stock": 3
+  },
+  {
+   "id": "mx88tqwnn5i2j",
+   "name": "Chamarra de Franela Ligera Tipo Camisa",
+   "category": "Chamarras",
+   "season": "Otoño-Invierno 2026",
+   "size": "L",
+   "color": "Crema",
+   "price": 700,
+   "desc": "Tela suave y ligera · Diseño clásico y versátil · Cuello clásico · Dos bolsillos frontales con solapa y botón · Detalle en mangas con botones",
+   "photo": "",
+   "stock": 3
+  },
+  {
+   "id": "mx88tqwn53ykf",
+   "name": "Chamarra de Franela Ligera Tipo Camisa",
+   "category": "Chamarras",
+   "season": "Otoño-Invierno 2026",
+   "size": "XL",
+   "color": "Crema",
+   "price": 700,
+   "desc": "Tela suave y ligera · Diseño clásico y versátil · Cuello clásico · Dos bolsillos frontales con solapa y botón · Detalle en mangas con botones",
+   "photo": "",
+   "stock": 3
+  },
+  {
+   "id": "mx88tqwnfl2qw",
+   "name": "Chamarra de Franela Ligera Tipo Camisa",
+   "category": "Chamarras",
+   "season": "Otoño-Invierno 2026",
+   "size": "2XL",
+   "color": "Crema",
+   "price": 700,
+   "desc": "Tela suave y ligera · Diseño clásico y versátil · Cuello clásico · Dos bolsillos frontales con solapa y botón · Detalle en mangas con botones",
+   "photo": "",
+   "stock": 3
+  },
+  {
    "id": "chamarra-de-franela-con-borrega-cuadros-azul-marino-s",
    "name": "Chamarra de Franela con Borrega",
    "category": "Camisas de franela",
@@ -1102,7 +1222,7 @@
    "price": 650,
    "desc": "Cálida, ligera y funcional · Tela de neopreno resistente al agua · Forro interior térmico y suave · Cuello alto con protección · Bolsillo en el pecho y bolsillos laterales con cierre · Ajuste inferior con elástico",
    "photo": "fotos/ca99e797e79d1a64.jpg",
-   "stock": 3
+   "stock": 0
   },
   {
    "id": "chamarra-de-neopreno-negro-m",
@@ -1114,7 +1234,7 @@
    "price": 650,
    "desc": "Cálida, ligera y funcional · Tela de neopreno resistente al agua · Forro interior térmico y suave · Cuello alto con protección · Bolsillo en el pecho y bolsillos laterales con cierre · Ajuste inferior con elástico",
    "photo": "fotos/ca99e797e79d1a64.jpg",
-   "stock": 3
+   "stock": 0
   },
   {
    "id": "chamarra-de-neopreno-negro-l",
@@ -1126,7 +1246,7 @@
    "price": 650,
    "desc": "Cálida, ligera y funcional · Tela de neopreno resistente al agua · Forro interior térmico y suave · Cuello alto con protección · Bolsillo en el pecho y bolsillos laterales con cierre · Ajuste inferior con elástico",
    "photo": "fotos/ca99e797e79d1a64.jpg",
-   "stock": 3
+   "stock": 0
   },
   {
    "id": "chamarra-de-neopreno-negro-xl",
@@ -1138,7 +1258,7 @@
    "price": 650,
    "desc": "Cálida, ligera y funcional · Tela de neopreno resistente al agua · Forro interior térmico y suave · Cuello alto con protección · Bolsillo en el pecho y bolsillos laterales con cierre · Ajuste inferior con elástico",
    "photo": "fotos/ca99e797e79d1a64.jpg",
-   "stock": 3
+   "stock": 0
   },
   {
    "id": "chamarra-de-neopreno-negro-2xl",
@@ -1150,7 +1270,7 @@
    "price": 650,
    "desc": "Cálida, ligera y funcional · Tela de neopreno resistente al agua · Forro interior térmico y suave · Cuello alto con protección · Bolsillo en el pecho y bolsillos laterales con cierre · Ajuste inferior con elástico",
    "photo": "fotos/ca99e797e79d1a64.jpg",
-   "stock": 3
+   "stock": 0
   },
   {
    "id": "chamarra-de-pana-con-forro-borrega-cafe-s",
