@@ -457,7 +457,7 @@ function render(){
     <section class="wrap sect" id="contacto"><div class="sect-top"><h2 class="sect-h">Contacto</h2></div><div class="contact">
       <div><h3>WhatsApp</h3>${st.phone?`<span class="tel">${esc(st.phone)}</span><a class="btn wa" href="${esc(wa(`Hola ${st.name} 👋 Tengo una pregunta.`))}" target="_blank" rel="noopener">Escríbenos</a>`:'<span class="note">Pronto publicaremos nuestro número.</span>'}</div>
       <div><h3>Empresas</h3><span class="note">Uniformes y pedidos por caja para empresas e industria. Pide tu cotización por WhatsApp.</span></div>
-      <div><h3>Dónde estamos</h3><span class="note">Juárez y 27, Centro Comercial El Pasito, pasillo 2A, local 5, ${esc(st.city||"México")}.<br>Lunes a sábado de 10 am a 7 pm, domingo de 10 am a 3 pm. En diciembre abrimos desde las 9 am.<br>Envío a domicilio en la ciudad de Chihuahua.<br><a href="https://www.google.com/maps?cid=7457392075964907765" target="_blank" rel="noopener">Ver la tienda en Google Maps</a></span></div></div></section>
+      <div><h3>Dónde estamos</h3><span class="note">Juárez y 27, Centro Comercial El Pasito, pasillo 2A, local 5, ${esc(st.city||"México")}.<br>Lunes a sábado de 10 am a 7 pm, domingo de 10 am a 3 pm. En diciembre abrimos desde las 9 am.<br>Envío a domicilio en la ciudad de Chihuahua.<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Lechuga%20%26%20Co%2C%20El%20Pasito%2C%20Chihuahua&amp;query_place_id=ChIJmwsBVVdD6oYR9YCzBpX6fWc" target="_blank" rel="noopener">Ver la tienda en Google Maps</a></span></div></div></section>
   </main>
   <footer><div class="wrap foot"><div><a class="brand" href="#inicio">${MTN}<span>Lechuga &amp; Co.</span></a><p style="margin-top:var(--s4)">Ropa y básicos de temporada desde 1990.<br>${esc(st.city||"")}</p></div>
     <div><h3>Explora</h3><nav aria-label="Explora"><a href="#coleccion">Colección ${esc(featured)}</a>${!sl&&pr?'<a href="#promocion">Promociones</a>':""}<a href="modelos/">Todos los modelos</a><a href="#nosotros">Nosotros</a><a href="#llegar">Cómo llegar</a><a href="catalogo-lechuga.pdf?v=${C.publishedAt||""}" target="_blank" rel="noopener">Catálogo en PDF</a></nav></div>
@@ -644,6 +644,6 @@ Promise.all([
   render();
 });
 </script>
-<script src="llegar/mapa.js?v=2" defer></script>
+<script src="llegar/mapa.js?v=3" defer></script>
 </body>
 </html>
