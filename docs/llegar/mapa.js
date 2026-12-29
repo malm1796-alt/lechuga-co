@@ -14,7 +14,7 @@
     connectedCallback() {
       this.innerHTML = `<div class="ll-mapa" role="img"></div><div class="ll-lado"><ol class="ll-pasos">${PASOS.map((p, i) =>
         `<li><button type="button" data-paso="${i}"><span class="ll-n">${i + 1}</span><span><b>${p.t}</b><span class="ll-d">${p.d}</span></span><i></i></button></li>`).join("")}</ol>
-        <div class="ll-btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=28.6441152%2C-106.0696366" target="_blank" rel="noopener">Abrir en Google Maps</a></div>
+        <div class="ll-btns"><a class="btn" href="https://www.google.com/maps?cid=7457392075964907765" target="_blank" rel="noopener">Abrir en Google Maps</a></div>
         <p class="note">Mapa: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a></p></div>`;
       this.mapa = this.querySelector(".ll-mapa");
       this.addEventListener("click", e => { const b = e.target.closest("[data-paso]"); if (b) { solo = false; this.ir(+b.dataset.paso); } });
